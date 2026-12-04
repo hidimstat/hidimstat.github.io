@@ -26,11 +26,12 @@ as defined by :footcite:t:`apley2020accumulatedlocaleffects`, to interpret
 machine learning models within the `hidimstat` library.
 
 ALE plots allow you to examine a model's dependence on a single feature or a pair of
-features. Unlike Partial Dependence Plots (PDPs), ALE avoids extrapolation bias,
+features.
+Unlike Partial Dependence Plots (PDPs), ALE avoids extrapolation bias,
 which occurs when the model is used to predict from out-of-distribution samples,
 by averaging localized differences in predictions within conditional intervals.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-23
+.. GENERATED FROM PYTHON SOURCE LINES 17-24
 
 Loading the California Housing dataset
 --------------------------------------
@@ -40,7 +41,7 @@ house value based on 8 demographic and geographic attributes.
 This dataset contains features such as `MedInc` (Median Income), `AveRooms` (Average Rooms),
 and geographical coordinates, which are naturally strongly correlated.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-36
+.. GENERATED FROM PYTHON SOURCE LINES 24-37
 
 .. code-block:: Python
 
@@ -71,14 +72,14 @@ and geographical coordinates, which are naturally strongly correlated.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-41
+.. GENERATED FROM PYTHON SOURCE LINES 38-42
 
 Training a RandomForestRegressor
 --------------------------------
 We train a model to solve the prediction problem. For this example, we will use
 a `RandomForestRegressor` from scikit-learn.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-56
+.. GENERATED FROM PYTHON SOURCE LINES 42-57
 
 .. code-block:: Python
 
@@ -110,7 +111,7 @@ a `RandomForestRegressor` from scikit-learn.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-73
+.. GENERATED FROM PYTHON SOURCE LINES 58-74
 
 Accumulated Local Effects for a Single Continuous Feature
 ---------------------------------------------------------
@@ -129,7 +130,7 @@ How to Read the Plot:
 - **The right Y-Axis (Mean model prediction):** The value corresponds to the centered value
   of the ALE shifted to the model mean.
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-81
+.. GENERATED FROM PYTHON SOURCE LINES 74-82
 
 .. code-block:: Python
 
@@ -153,7 +154,7 @@ How to Read the Plot:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-99
+.. GENERATED FROM PYTHON SOURCE LINES 83-100
 
 Accumulated Local Effects on a Pair of Features
 -----------------------------------------------
@@ -173,7 +174,7 @@ the effect from the interaction between the two variables.
   meaning for instance that 30% of the probability mass lie inside of the contour
   drawn for 0.3.
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-110
+.. GENERATED FROM PYTHON SOURCE LINES 100-111
 
 .. code-block:: Python
 
@@ -200,7 +201,7 @@ the effect from the interaction between the two variables.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-121
+.. GENERATED FROM PYTHON SOURCE LINES 112-122
 
 Accumulated Local Effects for a Single Discrete Feature
 -------------------------------------------------------
@@ -213,7 +214,7 @@ upper bin edge (i.e., :math:`x_k` and :math:`x_{k+1}`) across all samples that f
 that bin. The cumulative sum of these average effects gives the (uncentered)
 ALE curve, which is then centered so its weighted mean is zero.
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-147
+.. GENERATED FROM PYTHON SOURCE LINES 122-148
 
 .. code-block:: Python
 
@@ -255,7 +256,7 @@ ALE curve, which is then centered so its weighted mean is zero.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 148-151
+.. GENERATED FROM PYTHON SOURCE LINES 149-152
 
 References
 ----------
@@ -264,9 +265,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 27.154 seconds)
+   **Total running time of the script:** (0 minutes 18.799 seconds)
 
-**Estimated memory usage:**  320 MB
+**Estimated memory usage:**  209 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_accumulated_local_effects.py:

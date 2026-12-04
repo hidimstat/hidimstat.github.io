@@ -23,14 +23,15 @@ Ensemble Clustered Inference on 2D Data
 
 In this example, we present how to perform inference on simulated 2D data. This setting
 is particularly challenging since the number of features (pixels in 2D) is much larger
-than the number of samples. We first illustrate the limitations of the Desparsified
+than the number of samples.
+We first illustrate the limitations of the Desparsified
 Lasso method in this setting and then present two methods that leverage the data's
 spatial structure to build clusters and perform the inference at the cluster level.
 We first show how to use clustered inference with DL (:class:`hidimstat.ClusterImportance`).
 We then show how to use clustered inference with Ensembled CluDL
 (:class:`hidimstat.EnsembleImportance`).
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-23
+.. GENERATED FROM PYTHON SOURCE LINES 17-24
 
 Generating the data
 -------------------
@@ -40,7 +41,7 @@ The target variable :math:`y` is a continuous variable generated from a linear m
 make the problem more challenging, the pixels are spatially correlated using a
 Gaussian filter.
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-67
+.. GENERATED FROM PYTHON SOURCE LINES 24-68
 
 .. code-block:: Python
 
@@ -106,7 +107,7 @@ Gaussian filter.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-77
+.. GENERATED FROM PYTHON SOURCE LINES 69-78
 
 Inference with Desparsified Lasso
 ---------------------------------
@@ -118,7 +119,7 @@ the Bonferroni correction, applying a factor equal to the number of features. Fo
 details about the Desparsified Lasso method, see :footcite:t:`javanmard2014confidence`,
 :footcite:t:`zhang2014confidence` and :footcite:t:`van2014asymptotically`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-103
+.. GENERATED FROM PYTHON SOURCE LINES 78-104
 
 .. code-block:: Python
 
@@ -156,17 +157,17 @@ details about the Desparsified Lasso method, see :footcite:t:`javanmard2014confi
 
  .. code-block:: none
 
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:842: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.696351e-01, tolerance: 8.364e-01
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/sklearn/linear_model/_coordinate_descent.py:695: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.696e-01, tolerance: 8.364e-01
       model = cd_fast.enet_coordinate_descent(
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-105
+.. GENERATED FROM PYTHON SOURCE LINES 105-106
 
 We visualize the support estimated by the Desparsified Lasso method.
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-118
+.. GENERATED FROM PYTHON SOURCE LINES 106-119
 
 .. code-block:: Python
 
@@ -195,7 +196,7 @@ We visualize the support estimated by the Desparsified Lasso method.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-124
+.. GENERATED FROM PYTHON SOURCE LINES 120-125
 
 It can be seen that:
 **1.** the Desparsified Lasso method is not powerful enough to recover the support,
@@ -203,7 +204,7 @@ it only selects scattered pixels as true positives without identifying the regio
 **2.** the number of false positives is quite high, and sometimes false positives are
 located far from the true support.
 
-.. GENERATED FROM PYTHON SOURCE LINES 127-137
+.. GENERATED FROM PYTHON SOURCE LINES 128-138
 
 Clustered inference with CluDL
 -------------------------------
@@ -216,7 +217,7 @@ but here the correction factor is equal to the number of clusters instead of the
 number of features. For more details about CluDL, see
 :footcite:t:`chevalier2022spatially`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-158
+.. GENERATED FROM PYTHON SOURCE LINES 138-159
 
 .. code-block:: Python
 
@@ -248,11 +249,11 @@ number of features. For more details about CluDL, see
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 159-160
+.. GENERATED FROM PYTHON SOURCE LINES 160-161
 
 Visualizing the support estimated by CluDL
 
-.. GENERATED FROM PYTHON SOURCE LINES 160-181
+.. GENERATED FROM PYTHON SOURCE LINES 161-182
 
 .. code-block:: Python
 
@@ -289,14 +290,14 @@ Visualizing the support estimated by CluDL
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-186
+.. GENERATED FROM PYTHON SOURCE LINES 183-187
 
 With ``CluDL``, the support recovery is more powerful, with large regions of the true
 support being correctly identified. However, some false positives remain. In this
 case, these false positives consist of small clusters that can be either contiguous to
 the true support or located far from it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 189-200
+.. GENERATED FROM PYTHON SOURCE LINES 190-201
 
 Inference with Ensembled CluDL
 ------------------------------
@@ -310,7 +311,7 @@ Bonferroni correction with a factor equal to the number of clusters on the p-val
 obtained by aggregating the different ``CluDL`` runs. For more details about ``EnCluDL``,
 see :footcite:t:`chevalier2022spatially`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 200-215
+.. GENERATED FROM PYTHON SOURCE LINES 201-216
 
 .. code-block:: Python
 
@@ -337,17 +338,17 @@ see :footcite:t:`chevalier2022spatially`.
 
  .. code-block:: none
 
-    Fitting ensemble inferences:   0%|          | 0/20 [00:00<?, ?it/s]    Fitting ensemble inferences:  50%|█████     | 10/20 [00:00<00:00, 10.86it/s]    Fitting ensemble inferences:  75%|███████▌  | 15/20 [00:01<00:00,  8.14it/s]    Fitting ensemble inferences: 100%|██████████| 20/20 [00:02<00:00,  7.10it/s]    Fitting ensemble inferences: 100%|██████████| 20/20 [00:02<00:00,  7.68it/s]
-    Fitting clustered inferences:   0%|          | 0/20 [00:00<?, ?it/s]    Fitting clustered inferences: 100%|██████████| 20/20 [00:00<00:00, 940.79it/s]
+    Fitting ensemble inferences:   0%|          | 0/20 [00:00<?, ?it/s]    Fitting ensemble inferences:  50%|█████     | 10/20 [00:00<00:00, 18.76it/s]    Fitting ensemble inferences:  75%|███████▌  | 15/20 [00:01<00:00, 12.77it/s]    Fitting ensemble inferences: 100%|██████████| 20/20 [00:01<00:00, 11.50it/s]    Fitting ensemble inferences: 100%|██████████| 20/20 [00:01<00:00, 12.39it/s]
+    Fitting clustered inferences:   0%|          | 0/20 [00:00<?, ?it/s]    Fitting clustered inferences: 100%|██████████| 20/20 [00:00<00:00, 1219.93it/s]
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-217
+.. GENERATED FROM PYTHON SOURCE LINES 217-218
 
 Visualizing the support estimated by EnCluDL
 
-.. GENERATED FROM PYTHON SOURCE LINES 217-239
+.. GENERATED FROM PYTHON SOURCE LINES 218-240
 
 .. code-block:: Python
 
@@ -385,7 +386,7 @@ Visualizing the support estimated by EnCluDL
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 240-245
+.. GENERATED FROM PYTHON SOURCE LINES 241-246
 
 Compared to ``CluDL``, ``EnCluDL`` further improves the inference, primarily by reducing the
 number of false positives located far from the true support. An intuitive explanation
@@ -393,7 +394,7 @@ for this improvement is that while false discoveries far from the true support m
 occur randomly in a single clustering, they are less likely to occur repeatedly in
 overlapping clusters obtained from different bootstrap samples of the data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 248-257
+.. GENERATED FROM PYTHON SOURCE LINES 249-258
 
 Support recovery with spatial tolerance
 ---------------------------------------
@@ -405,7 +406,7 @@ The idea is to penalize less those false discoveries that are close
 to the true support. To achieve this, we introduce an extended support that includes
 the true support and a tolerance region around it.
 
-.. GENERATED FROM PYTHON SOURCE LINES 257-280
+.. GENERATED FROM PYTHON SOURCE LINES 258-281
 
 .. code-block:: Python
 
@@ -444,14 +445,14 @@ the true support and a tolerance region around it.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 281-285
+.. GENERATED FROM PYTHON SOURCE LINES 282-286
 
 Comparison with spatial tolerance
 ---------------------------------
 Now, we compare the three methods presented above (Desparsified Lasso, CluDL and
 EnCluDL) in terms of support recovery with spatial tolerance.
 
-.. GENERATED FROM PYTHON SOURCE LINES 285-331
+.. GENERATED FROM PYTHON SOURCE LINES 286-332
 
 .. code-block:: Python
 
@@ -513,7 +514,7 @@ EnCluDL) in terms of support recovery with spatial tolerance.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 333-349
+.. GENERATED FROM PYTHON SOURCE LINES 334-350
 
 Note: Choosing inference parameters
 -----------------------------------
@@ -532,7 +533,7 @@ the average cluster radius. In this example, we choose ``n_clusters = 200``,
 leading to a theoretical spatial tolerance ``delta = 6``, which is still
 conservative (see Results).
 
-.. GENERATED FROM PYTHON SOURCE LINES 352-355
+.. GENERATED FROM PYTHON SOURCE LINES 353-356
 
 References
 ----------
@@ -541,9 +542,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.082 seconds)
+   **Total running time of the script:** (0 minutes 21.553 seconds)
 
-**Estimated memory usage:**  254 MB
+**Estimated memory usage:**  222 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_2D_simulation_example.py:

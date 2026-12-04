@@ -21,8 +21,8 @@
 Model Interpretation: PDP vs ALE
 ================================
 
-In this notebook, we compare **Partial Dependence Plots (PDP)** and
-**Accumulated Local Effects (ALE)**.
+In this notebook, we compare Partial Dependence Plots (PDP) and
+Accumulated Local Effects (ALE).
 
 The Problem with PDP
 ^^^^^^^^^^^^^^^^^^^^
@@ -150,7 +150,7 @@ observe how they process the correlation.
 
     # 1. Partial Dependence Plot (PDP)
     pdp = PDP(model, feature_names=X.columns)
-    pdp_axes = pdp.plot(X_test, features=1)
+    pdp_axes = pdp.plot(X_test.to_numpy(), features=1)
 
     # 2. ALE Plot
     ale = ALE(model, feature_names=X.columns)
@@ -211,9 +211,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.414 seconds)
+   **Total running time of the script:** (0 minutes 1.180 seconds)
 
-**Estimated memory usage:**  252 MB
+**Estimated memory usage:**  238 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_comparison_pdp_ale.py:

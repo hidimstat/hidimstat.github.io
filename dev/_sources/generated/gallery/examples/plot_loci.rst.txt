@@ -21,7 +21,7 @@
 Leave-One-Covariate-In (LOCI) feature importance with different regression models
 ==================================================================================
 
-This example demonstrates how to compare LOCI feature importance [:footcite:t:`Williamson_General_2023`] across different
+This example demonstrates how to compare LOCI feature importance [:footcite:t:`ewald_2024`] across different
 predictive models on the same regression dataset. LOCI is model-agnostic and can be
 applied to any predictive model. Here, we use a linear model, a random forest, a neural
 network, and a support vector machine. We compare the models based on their predictive
@@ -143,22 +143,22 @@ Beware on the choice of hyperparameters of certain models to avoid over-fitting.
 
  .. code-block:: none
 
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: divide by zero encountered in divide
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: invalid value encountered in multiply
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: divide by zero encountered in divide
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: invalid value encountered in multiply
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: divide by zero encountered in divide
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: invalid value encountered in multiply
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: divide by zero encountered in divide
-      var *= (n / (n-ddof))  # to avoid error on division by zero
-    /home/circleci/project/.venv/lib/python3.13/site-packages/scipy/stats/_stats_py.py:1227: RuntimeWarning: invalid value encountered in multiply
-      var *= (n / (n-ddof))  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: divide by zero encountered in divide
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: invalid value encountered in multiply
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: divide by zero encountered in divide
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: invalid value encountered in multiply
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: divide by zero encountered in divide
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: invalid value encountered in multiply
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: divide by zero encountered in divide
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
+    /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/scipy/stats/_stats_py.py:1087: RuntimeWarning: invalid value encountered in multiply
+      var *= np.divide(n, n-ddof)  # to avoid error on division by zero
 
 
 
@@ -312,9 +312,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.624 seconds)
+   **Total running time of the script:** (0 minutes 1.627 seconds)
 
-**Estimated memory usage:**  220 MB
+**Estimated memory usage:**  203 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_loci.py:

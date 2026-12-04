@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 
 
@@ -15,79 +16,76 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=3ee479438cf8b5e0d341" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=3ee479438cf8b5e0d341" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=3ee479438cf8b5e0d341" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=3ee479438cf8b5e0d341" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=d2d258e8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=3ee479438cf8b5e0d341" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=b69a774e"></script>
-    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/documentation_options.js?v=8d20d13f"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=eaa0aa5c"></script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'generated/gallery/examples/sg_execution_times';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
-        DOCUMENTATION_OPTIONS.show_version_warning_banner =
-            false;
+        DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../../../_static/searchtools.js"></script>
-    <script src="../../../_static/language_data.js"></script>
-    <script src="../../../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -95,6 +93,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search the docs ..."
          aria-label="Search the docs ..."
          autocomplete="off"
@@ -102,17 +101,17 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+  <button class="sidebar-toggle primary-toggle" aria-label="Site navigation">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -121,8 +120,6 @@
     
       <div class="navbar-item">
 
-  
-    
   
 
 <a class="navbar-brand logo" href="../../../index.html">
@@ -137,7 +134,7 @@
     
     
     <img src="../../../_static/logo.png" class="logo__image only-light" alt="HiDimStat - Home"/>
-    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="HiDimStat - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="HiDimStat - Home"/>`);</script>
   
   
 </a></div>
@@ -149,52 +146,50 @@
     <div class="me-auto navbar-header-items__center">
       
         <div class="navbar-item">
-<nav>
+<nav class="navbar-nav">
   <ul class="bd-navbar-elements navbar-nav">
     
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../api.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../user_guide.html">
     User guide
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="index.html">
     Examples Gallery
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../glossary_and_notations.html">
     Glossary and Notations
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
+            <li class="nav-item dropdown pst-header-nav-item">
+                <button class="btn dropdown-toggle nav-item" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="pst-nav-more-links">
                     More
                 </button>
                 <ul id="pst-nav-more-links" class="dropdown-menu">
                     
-<li class=" ">
+<li class="nav-item ">
   <a class="nav-link dropdown-item nav-internal" href="../../../whats_news/whats_news.html">
     What’s new
   </a>
 </li>
 
 
-<li class=" ">
+<li class="nav-item ">
   <a class="nav-link dropdown-item nav-internal" href="../../../dev/index.html">
     Developer Documentation
   </a>
@@ -214,50 +209,55 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
         </div>
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-2"
+      type="button"
+      class="version-switcher__button btn btn-sm navbar-btn dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-2"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-2"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-2">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
   </div>
-</div></div>
+`);
+</script></div>
       
         <div class="navbar-item">
 
-<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
   </button>
-  <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
-  </ul>
-</div></div>
+`);
+</script></div>
       
-        <div class="navbar-item"><ul class="navbar-icon-links"
+        <div class="navbar-item"><ul class="navbar-icon-links navbar-nav"
     aria-label="Icon Links">
         <li class="nav-item">
           
@@ -268,7 +268,8 @@
           
           
           
-          <a href="https://github.com/mind-inria/hidimstat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/mind-inria/hidimstat" title="GitHub" class="nav-link" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><span><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i></span>
+            <span class="sr-only">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -279,16 +280,20 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
     </div>
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+    <button class="sidebar-toggle secondary-toggle" aria-label="On this page">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -304,8 +309,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -317,45 +321,45 @@
           
           
             <div class="navbar-item">
-<nav>
+<nav class="navbar-nav">
   <ul class="bd-navbar-elements navbar-nav">
     
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../api.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../user_guide.html">
     User guide
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="index.html">
     Examples Gallery
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../glossary_and_notations.html">
     Glossary and Notations
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../whats_news/whats_news.html">
     What’s new
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item pst-header-nav-item">
   <a class="nav-link nav-internal" href="../../../dev/index.html">
     Developer Documentation
   </a>
@@ -372,41 +376,42 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
+<script>
+document.write(`
+  <div class="version-switcher__container dropdown">
+    <button id="pst-version-switcher-button-3"
+      type="button"
+      class="version-switcher__button btn btn-sm navbar-btn dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-haspopup="listbox"
+      aria-controls="pst-version-switcher-list-3"
+      aria-label="Version switcher list"
+    >
+      Choose version  <!-- this text may get changed later by javascript -->
+      <span class="caret"></span>
+    </button>
+    <div id="pst-version-switcher-list-3"
+      class="version-switcher__menu dropdown-menu list-group-flush py-0"
+      role="listbox" aria-labelledby="pst-version-switcher-button-3">
+      <!-- dropdown will be populated by javascript on page load -->
+    </div>
   </div>
-</div></div>
+`);
+</script></div>
         
           <div class="navbar-item">
 
-<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
-  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
   </button>
-  <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
-  </ul>
-</div></div>
+`);
+</script></div>
         
-          <div class="navbar-item"><ul class="navbar-icon-links"
+          <div class="navbar-item"><ul class="navbar-icon-links navbar-nav"
     aria-label="Icon Links">
         <li class="nav-item">
           
@@ -417,7 +422,8 @@
           
           
           
-          <a href="https://github.com/mind-inria/hidimstat" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/mind-inria/hidimstat" title="GitHub" class="nav-link" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><span><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i></span>
+            <span class="sr-only">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -427,14 +433,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -452,15 +453,17 @@
       
         <div class="header-article-item">
 
+
+
 <nav aria-label="Breadcrumb" class="d-print-none">
   <ul class="bd-breadcrumbs">
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-house"></i>
+        <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Computation times</span></li>
+    <li class="breadcrumb-item active" aria-current="page">Computation times</li>
   </ul>
 </nav>
 </div>
@@ -479,7 +482,7 @@
                   
   <section id="computation-times">
 <span id="sphx-glr-generated-gallery-examples-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>11:34.312</strong> total execution time for 24 files <strong>from generated/gallery/examples</strong>:</p>
+<p><strong>09:28.578</strong> total execution time for 25 files <strong>from generated/gallery/examples</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -501,100 +504,104 @@ $(document).ready( function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="plot_knockoff_aggregation.html#sphx-glr-generated-gallery-examples-plot-knockoff-aggregation-py"><span class="std std-ref">Knockoff aggregation</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_knockoff_aggregation.py</span></code>)</p></td>
-<td><p>01:35.843</p></td>
-<td><p>221.0</p></td>
+<td><p>02:13.574</p></td>
+<td><p>204.2</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_selector.html#sphx-glr-generated-gallery-examples-plot-selector-py"><span class="std std-ref">Feature selection pipeline with Conditional Feature Importance (CFI) on the wine dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_selector.py</span></code>)</p></td>
-<td><p>01:31.785</p></td>
-<td><p>220.3</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_meg_somato.html#sphx-glr-generated-gallery-examples-plot-meg-somato-py"><span class="std std-ref">Source localization of somatosensory MEG data</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_meg_somato.py</span></code>)</p></td>
+<td><p>01:25.149</p></td>
+<td><p>3137.4</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_msage.html#sphx-glr-generated-gallery-examples-plot-msage-py"><span class="std std-ref">Shapley Additive Global Importance (SAGE) example</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_msage.py</span></code>)</p></td>
-<td><p>01:24.509</p></td>
-<td><p>221.4</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_fmri_data_example.html#sphx-glr-generated-gallery-examples-plot-fmri-data-example-py"><span class="std std-ref">Support Recovery on fMRI Data</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_fmri_data_example.py</span></code>)</p></td>
+<td><p>00:52.740</p></td>
+<td><p>2777.9</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_fmri_data_example.html#sphx-glr-generated-gallery-examples-plot-fmri-data-example-py"><span class="std std-ref">Support Recovery on fMRI Data</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_fmri_data_example.py</span></code>)</p></td>
-<td><p>01:09.468</p></td>
-<td><p>1631.4</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_msage.html#sphx-glr-generated-gallery-examples-plot-msage-py"><span class="std std-ref">Shapley Additive Global Importance (SAGE) example</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_msage.py</span></code>)</p></td>
+<td><p>00:51.211</p></td>
+<td><p>205.8</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_diabetes_variable_importance_example.html#sphx-glr-generated-gallery-examples-plot-diabetes-variable-importance-example-py"><span class="std std-ref">Feature Importance on diabetes dataset using cross-validation</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_diabetes_variable_importance_example.py</span></code>)</p></td>
+<td><p>00:33.396</p></td>
+<td><p>933.1</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_advanced_tabicl.html#sphx-glr-generated-gallery-examples-plot-advanced-tabicl-py"><span class="std std-ref">Tabular Foundation Model TabICL</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_advanced_tabicl.py</span></code>)</p></td>
+<td><p>00:32.327</p></td>
+<td><p>1647.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="plot_digits.html#sphx-glr-generated-gallery-examples-plot-digits-py"><span class="std std-ref">Pixel-wise inference on digit classification</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_digits.py</span></code>)</p></td>
-<td><p>01:00.927</p></td>
-<td><p>1009.9</p></td>
+<td><p>00:28.942</p></td>
+<td><p>803.6</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_diabetes_variable_importance_example.html#sphx-glr-generated-gallery-examples-plot-diabetes-variable-importance-example-py"><span class="std std-ref">Feature Importance on diabetes dataset using cross-validation</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_diabetes_variable_importance_example.py</span></code>)</p></td>
-<td><p>00:53.393</p></td>
-<td><p>1091.6</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_overview.html#sphx-glr-generated-gallery-examples-plot-overview-py"><span class="std std-ref">Overview of a feature importance analysis with hidimstat</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_overview.py</span></code>)</p></td>
-<td><p>00:35.417</p></td>
-<td><p>220.6</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_dcrt_example.html#sphx-glr-generated-gallery-examples-plot-dcrt-example-py"><span class="std std-ref">Distilled Conditional Randomization Test (dCRT) using Lasso vs Random Forest learners</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dcrt_example.py</span></code>)</p></td>
-<td><p>00:28.284</p></td>
-<td><p>220.7</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_meg_somato.html#sphx-glr-generated-gallery-examples-plot-meg-somato-py"><span class="std std-ref">Source localization of somatosensory MEG data</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_meg_somato.py</span></code>)</p></td>
-<td><p>00:27.826</p></td>
-<td><p>3456.2</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_accumulated_local_effects.html#sphx-glr-generated-gallery-examples-plot-accumulated-local-effects-py"><span class="std std-ref">Visualization with Accumulated Local Effects (ALE)</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_accumulated_local_effects.py</span></code>)</p></td>
-<td><p>00:27.154</p></td>
-<td><p>320.4</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_selector.html#sphx-glr-generated-gallery-examples-plot-selector-py"><span class="std std-ref">Feature selection pipeline with Conditional Feature Importance (CFI) on the wine dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_selector.py</span></code>)</p></td>
+<td><p>00:23.526</p></td>
+<td><p>202.9</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="plot_2D_simulation_example.html#sphx-glr-generated-gallery-examples-plot-2d-simulation-example-py"><span class="std std-ref">Ensemble Clustered Inference on 2D Data</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_2D_simulation_example.py</span></code>)</p></td>
-<td><p>00:24.082</p></td>
-<td><p>254.4</p></td>
+<td><p>00:21.553</p></td>
+<td><p>222.3</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_holdout_randomization_test.html#sphx-glr-generated-gallery-examples-plot-holdout-randomization-test-py"><span class="std std-ref">Feature selection with the Holdout Randomization Test</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_holdout_randomization_test.py</span></code>)</p></td>
-<td><p>00:18.502</p></td>
-<td><p>221.5</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_accumulated_local_effects.html#sphx-glr-generated-gallery-examples-plot-accumulated-local-effects-py"><span class="std std-ref">Visualization with Accumulated Local Effects (ALE)</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_accumulated_local_effects.py</span></code>)</p></td>
+<td><p>00:18.799</p></td>
+<td><p>208.9</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_dcrt_logit.html#sphx-glr-generated-gallery-examples-plot-dcrt-logit-py"><span class="std std-ref">Conditional Randomization Test for Sparse Logistic Regression</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dcrt_logit.py</span></code>)</p></td>
-<td><p>00:15.954</p></td>
-<td><p>220.3</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_overview.html#sphx-glr-generated-gallery-examples-plot-overview-py"><span class="std std-ref">Overview of a feature importance analysis with hidimstat</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_overview.py</span></code>)</p></td>
+<td><p>00:16.241</p></td>
+<td><p>203.4</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_importance_classification_iris.html#sphx-glr-generated-gallery-examples-plot-importance-classification-iris-py"><span class="std std-ref">Measuring Individual and Group Variable Importance for Classification</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_importance_classification_iris.py</span></code>)</p></td>
-<td><p>00:12.601</p></td>
-<td><p>220.3</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_dcrt_example.html#sphx-glr-generated-gallery-examples-plot-dcrt-example-py"><span class="std std-ref">Distilled Conditional Randomization Test (dCRT) using Lasso vs Random Forest learners</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dcrt_example.py</span></code>)</p></td>
+<td><p>00:13.333</p></td>
+<td><p>203.6</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_pitfalls_permutation_importance.html#sphx-glr-generated-gallery-examples-plot-pitfalls-permutation-importance-py"><span class="std std-ref">Pitfalls of Permutation Feature Importance (PFI) on the California Housing Dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_pitfalls_permutation_importance.py</span></code>)</p></td>
-<td><p>00:09.151</p></td>
-<td><p>220.3</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_holdout_randomization_test.html#sphx-glr-generated-gallery-examples-plot-holdout-randomization-test-py"><span class="std std-ref">Feature selection with the Holdout Randomization Test</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_holdout_randomization_test.py</span></code>)</p></td>
+<td><p>00:11.624</p></td>
+<td><p>205.3</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_dcrt_logit.html#sphx-glr-generated-gallery-examples-plot-dcrt-logit-py"><span class="std std-ref">Conditional Randomization Test for Sparse Logistic Regression</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dcrt_logit.py</span></code>)</p></td>
+<td><p>00:10.096</p></td>
+<td><p>203.5</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_importance_classification_iris.html#sphx-glr-generated-gallery-examples-plot-importance-classification-iris-py"><span class="std std-ref">Measuring Individual and Group Variable Importance for Classification</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_importance_classification_iris.py</span></code>)</p></td>
+<td><p>00:07.567</p></td>
+<td><p>202.9</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_pitfalls_permutation_importance.html#sphx-glr-generated-gallery-examples-plot-pitfalls-permutation-importance-py"><span class="std std-ref">Pitfalls of Permutation Feature Importance (PFI) on the California Housing Dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_pitfalls_permutation_importance.py</span></code>)</p></td>
+<td><p>00:06.240</p></td>
+<td><p>202.9</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_loco.html#sphx-glr-generated-gallery-examples-plot-loco-py"><span class="std std-ref">Leave-One-Covariate-Out (LOCO) feature importance with different regression models</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_loco.py</span></code>)</p></td>
+<td><p>00:03.858</p></td>
+<td><p>203.2</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="plot_model_agnostic_importance.html#sphx-glr-generated-gallery-examples-plot-model-agnostic-importance-py"><span class="std std-ref">Variable Selection Under Model Misspecification</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_model_agnostic_importance.py</span></code>)</p></td>
-<td><p>00:07.804</p></td>
-<td><p>220.4</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_conditional_vs_marginal_xor_data.html#sphx-glr-generated-gallery-examples-plot-conditional-vs-marginal-xor-data-py"><span class="std std-ref">Conditional vs Marginal Importance on the XOR dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_conditional_vs_marginal_xor_data.py</span></code>)</p></td>
-<td><p>00:06.689</p></td>
-<td><p>220.3</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_loco.html#sphx-glr-generated-gallery-examples-plot-loco-py"><span class="std std-ref">Leave-One-Covariate-Out (LOCO) feature importance with different regression models</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_loco.py</span></code>)</p></td>
-<td><p>00:06.042</p></td>
-<td><p>220.5</p></td>
+<td><p>00:03.730</p></td>
+<td><p>203.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="plot_knockoffs_wisconsin.html#sphx-glr-generated-gallery-examples-plot-knockoffs-wisconsin-py"><span class="std std-ref">Controlled multiple variable selection on the Wisconsin breast cancer dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_knockoffs_wisconsin.py</span></code>)</p></td>
-<td><p>00:04.560</p></td>
-<td><p>220.3</p></td>
+<td><p>00:03.483</p></td>
+<td><p>203.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_cfi.html#sphx-glr-generated-gallery-examples-plot-cfi-py"><span class="std std-ref">Conditional Feature Importance (CFI) on the wine dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_cfi.py</span></code>)</p></td>
-<td><p>00:04.448</p></td>
-<td><p>220.5</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_conditional_vs_marginal_xor_data.html#sphx-glr-generated-gallery-examples-plot-conditional-vs-marginal-xor-data-py"><span class="std std-ref">Conditional vs Marginal Importance on the XOR dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_conditional_vs_marginal_xor_data.py</span></code>)</p></td>
+<td><p>00:02.872</p></td>
+<td><p>202.9</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_dl_diabetes_confidence.html#sphx-glr-generated-gallery-examples-plot-dl-diabetes-confidence-py"><span class="std std-ref">Coefficient estimates with Desparsified Lasso on the diabetes dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dl_diabetes_confidence.py</span></code>)</p></td>
-<td><p>00:03.131</p></td>
-<td><p>221.0</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_cfi.html#sphx-glr-generated-gallery-examples-plot-cfi-py"><span class="std std-ref">Conditional Feature Importance (CFI) on the wine dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_cfi.py</span></code>)</p></td>
+<td><p>00:02.522</p></td>
+<td><p>202.9</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_loci.html#sphx-glr-generated-gallery-examples-plot-loci-py"><span class="std std-ref">Leave-One-Covariate-In (LOCI) feature importance with different regression models</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_loci.py</span></code>)</p></td>
-<td><p>00:02.624</p></td>
-<td><p>220.3</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_dl_diabetes_confidence.html#sphx-glr-generated-gallery-examples-plot-dl-diabetes-confidence-py"><span class="std std-ref">Coefficient estimates with Desparsified Lasso on the diabetes dataset</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_dl_diabetes_confidence.py</span></code>)</p></td>
+<td><p>00:02.075</p></td>
+<td><p>204.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="plot_comparison_pdp_ale.html#sphx-glr-generated-gallery-examples-plot-comparison-pdp-ale-py"><span class="std std-ref">Model Interpretation: PDP vs ALE</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_comparison_pdp_ale.py</span></code>)</p></td>
-<td><p>00:02.414</p></td>
-<td><p>252.5</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_loci.html#sphx-glr-generated-gallery-examples-plot-loci-py"><span class="std std-ref">Leave-One-Covariate-In (LOCI) feature importance with different regression models</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_loci.py</span></code>)</p></td>
+<td><p>00:01.627</p></td>
+<td><p>202.9</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="plot_partial_dependency_plot.html#sphx-glr-generated-gallery-examples-plot-partial-dependency-plot-py"><span class="std std-ref">Visualization with Partial Dependency Plots</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_partial_dependency_plot.py</span></code>)</p></td>
-<td><p>00:01.704</p></td>
-<td><p>233.6</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="plot_comparison_pdp_ale.html#sphx-glr-generated-gallery-examples-plot-comparison-pdp-ale-py"><span class="std std-ref">Model Interpretation: PDP vs ALE</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_comparison_pdp_ale.py</span></code>)</p></td>
+<td><p>00:01.180</p></td>
+<td><p>237.8</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="plot_partial_dependency_plot.html#sphx-glr-generated-gallery-examples-plot-partial-dependency-plot-py"><span class="std std-ref">Visualization with Partial Dependency Plots</span></a> (<code class="docutils literal notranslate"><span class="pre">plot_partial_dependency_plot.py</span></code>)</p></td>
+<td><p>00:00.911</p></td>
+<td><p>221.4</p></td>
 </tr>
 </tbody>
 </table>
@@ -619,8 +626,7 @@ $(document).ready( function () {
             
             
               
-                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
   <div class="sidebar-secondary-item">
@@ -645,8 +651,8 @@ $(document).ready( function () {
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script src="../../../_static/scripts/bootstrap.js?digest=3ee479438cf8b5e0d341"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -666,7 +672,8 @@ $(document).ready( function () {
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.0.0.
+    <br/>
   </p>
 </div>
       
@@ -678,8 +685,7 @@ $(document).ready( function () {
       
         <div class="footer-item">
 <p class="theme-version">
-  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.15.3.
 </p></div>
       
     </div>

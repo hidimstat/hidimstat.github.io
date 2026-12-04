@@ -76,7 +76,7 @@ characteristics that are associated with tumor malignance. We start off by apply
 classical method using Lasso logistic regression and retaining variables with non-null
 coefficients:
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-69
+.. GENERATED FROM PYTHON SOURCE LINES 46-68
 
 .. code-block:: Python
 
@@ -87,7 +87,6 @@ coefficients:
     clf = LogisticRegressionCV(
         Cs=np.logspace(-3, 3, 10),
         penalty="l1",
-        l1_ratios=(1,),
         solver="liblinear",
         random_state=0,
     )
@@ -111,14 +110,6 @@ coefficients:
 
  .. code-block:: none
 
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2102: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratios' and 'Cs' instead. Use l1_ratios=(0,) instead of penalty='l2', l1_ratios=(1,) instead of penalty='l1', l1_ratios set to floats between 0 and 1 instead of penalty='elasticnet', and Cs=(np.inf,) instead of penalty=None.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2166: UserWarning: l1_ratios parameter is only used when penalty is 'elasticnet'. Got (penalty=l1)
-      warnings.warn(
     Accuracy of Lasso on test set: 1.000
     The Lasso selects 8 variables:
     Variable name                  | Coefficient
@@ -135,7 +126,7 @@ coefficients:
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-78
+.. GENERATED FROM PYTHON SOURCE LINES 69-77
 
 Evaluating the rejection set
 ----------------------------
@@ -146,7 +137,7 @@ this method, we artificially increase the number of variables by adding noisy co
 of the features. These are correlated with the variables in the dataset, but are not
 related to the outcome.
 
-.. GENERATED FROM PYTHON SOURCE LINES 78-100
+.. GENERATED FROM PYTHON SOURCE LINES 77-99
 
 .. code-block:: Python
 
@@ -179,13 +170,13 @@ related to the outcome.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-104
+.. GENERATED FROM PYTHON SOURCE LINES 100-103
 
 There are 180 features, 30 of them are real and 150 of them are fake and independent
 of the outcome. We now apply the Lasso (with cross-validation to select the best
 regularization parameter) to the noisy dataset and observe the results:
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-140
+.. GENERATED FROM PYTHON SOURCE LINES 103-138
 
 .. code-block:: Python
 
@@ -195,7 +186,6 @@ regularization parameter) to the noisy dataset and observe the results:
     lasso_noisy = LogisticRegressionCV(
         Cs=np.logspace(-3, 3, 10),
         penalty="l1",
-        l1_ratios=(1,),
         solver="liblinear",
         random_state=0,
         n_jobs=4,
@@ -233,28 +223,20 @@ regularization parameter) to the noisy dataset and observe the results:
 
  .. code-block:: none
 
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2102: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratios' and 'Cs' instead. Use l1_ratios=(0,) instead of penalty='l2', l1_ratios=(1,) instead of penalty='l1', l1_ratios set to floats between 0 and 1 instead of penalty='elasticnet', and Cs=(np.inf,) instead of penalty=None.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2166: UserWarning: l1_ratios parameter is only used when penalty is 'elasticnet'. Got (penalty=l1)
-      warnings.warn(
     Accuracy of Lasso on test set with noise: 0.965
     The Lasso makes at least 42 False Discoveries!!
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 141-145
+.. GENERATED FROM PYTHON SOURCE LINES 139-143
 
 The Lasso selects many spurious variables that are not directly related to the outcome.
 To mitigate this problem, we can use one of the statistically controlled variable
 selection methods implemented in hidimstat. This ensures that the proportion of False
 Discoveries is below a certain bound set by the user in all scenarios.
 
-.. GENERATED FROM PYTHON SOURCE LINES 148-153
+.. GENERATED FROM PYTHON SOURCE LINES 146-151
 
 Controlled variable selection with Knockoffs
 --------------------------------------------
@@ -262,7 +244,7 @@ We use the Model-X Knockoff procedure to control the FDR (False Discovery Rate).
 selection of variables is based on the Lasso Coefficient Difference (LCD) statistic
 :footcite:t:`candes2018panning`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 153-185
+.. GENERATED FROM PYTHON SOURCE LINES 151-182
 
 .. code-block:: Python
 
@@ -278,7 +260,6 @@ selection of variables is based on the Lasso Coefficient Difference (LCD) statis
         estimator=LogisticRegressionCV(
             solver="liblinear",
             penalty="l1",
-            l1_ratios=(1,),
             Cs=np.logspace(-3, 3, 10),
             random_state=0,
             tol=1e-3,
@@ -306,26 +287,20 @@ selection of variables is based on the Lasso Coefficient Difference (LCD) statis
 
  .. code-block:: none
 
-    /home/circleci/project/examples/plot_knockoffs_wisconsin.py:174: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-16.
+    /home/runner/work/hidimstat/hidimstat/examples/plot_knockoffs_wisconsin.py:171: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-16.
       importance = model_x_knockoff.fit_importance(
-    /home/circleci/project/examples/plot_knockoffs_wisconsin.py:174: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-15.
+    /home/runner/work/hidimstat/hidimstat/examples/plot_knockoffs_wisconsin.py:171: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-15.
       importance = model_x_knockoff.fit_importance(
-    /home/circleci/project/examples/plot_knockoffs_wisconsin.py:174: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-14.
+    /home/runner/work/hidimstat/hidimstat/examples/plot_knockoffs_wisconsin.py:171: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-14.
       importance = model_x_knockoff.fit_importance(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2102: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratios' and 'Cs' instead. Use l1_ratios=(0,) instead of penalty='l2', l1_ratios=(1,) instead of penalty='l1', l1_ratios set to floats between 0 and 1 instead of penalty='elasticnet', and Cs=(np.inf,) instead of penalty=None.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
-      warnings.warn(
-    /home/circleci/project/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2166: UserWarning: l1_ratios parameter is only used when penalty is 'elasticnet'. Got (penalty=l1)
-      warnings.warn(
+    /home/runner/work/hidimstat/hidimstat/examples/plot_knockoffs_wisconsin.py:171: UserWarning: The equi-correlated matrix for knockoffs is not positive definite. Reduce the value of distance by 2.220446049250313e-13.
+      importance = model_x_knockoff.fit_importance(
     Knockoffs make at least 2 False Discoveries
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 186-193
+.. GENERATED FROM PYTHON SOURCE LINES 183-190
 
 Visualizing the results
 -----------------------
@@ -335,7 +310,7 @@ along with the selection threshold for the knockoffs and the absolute value of t
 Lasso coefficients. We plot the 25 most important features according to the KO
 statistic.
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-253
+.. GENERATED FROM PYTHON SOURCE LINES 190-250
 
 .. code-block:: Python
 
@@ -411,13 +386,13 @@ statistic.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 254-257
+.. GENERATED FROM PYTHON SOURCE LINES 251-254
 
 The plot shows that the knockoffs procedure is more conservative than the Lasso,
 selecting far fewer spurious features. At the same time, it successfully identifies
 relevant true features.
 
-.. GENERATED FROM PYTHON SOURCE LINES 260-263
+.. GENERATED FROM PYTHON SOURCE LINES 257-260
 
 References
 ----------
@@ -426,9 +401,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.560 seconds)
+   **Total running time of the script:** (0 minutes 3.483 seconds)
 
-**Estimated memory usage:**  220 MB
+**Estimated memory usage:**  203 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_knockoffs_wisconsin.py:
