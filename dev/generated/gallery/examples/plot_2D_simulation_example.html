@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=d2d258e8" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -41,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=e42eb82b"></script>
+    <script src="../../../_static/documentation_options.js?v=9acfc3bf"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,6 +461,7 @@ document.write(`
 <li class="toctree-l1"><a class="reference internal" href="plot_meg_somato.html">Source localization of somatosensory MEG data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_fmri_data_example.html">Support Recovery on fMRI Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_knockoffs_wisconsin.html">Controlled multiple variable selection on the Wisconsin breast cancer dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot_advanced_skorch.html">Using PyTorch with Hidimstat</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_importance_classification_iris.html">Measuring Individual and Group Variable Importance for Classification</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot_pitfalls_permutation_importance.html">Pitfalls of Permutation Feature Importance (PFI) on the California Housing Dataset</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Ensemble Clustered Inference on 2D Data</a></li>
@@ -733,13 +735,13 @@ see Chevalier <em>et al.</em><a class="footnote-reference brackets" href="#footc
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitting ensemble inferences:   0%|          | 0/20 [00:00&lt;?, ?it/s]
-Fitting ensemble inferences:  50%|█████     | 10/20 [00:00&lt;00:00, 12.05it/s]
-Fitting ensemble inferences:  75%|███████▌  | 15/20 [00:01&lt;00:00,  8.86it/s]
-Fitting ensemble inferences: 100%|██████████| 20/20 [00:02&lt;00:00,  6.93it/s]
-Fitting ensemble inferences: 100%|██████████| 20/20 [00:02&lt;00:00,  7.72it/s]
+Fitting ensemble inferences:  50%|█████     | 10/20 [00:00&lt;00:00, 12.10it/s]
+Fitting ensemble inferences:  75%|███████▌  | 15/20 [00:01&lt;00:00,  8.41it/s]
+Fitting ensemble inferences: 100%|██████████| 20/20 [00:02&lt;00:00,  7.25it/s]
+Fitting ensemble inferences: 100%|██████████| 20/20 [00:02&lt;00:00,  7.91it/s]
 
 Fitting clustered inferences:   0%|          | 0/20 [00:00&lt;?, ?it/s]
-Fitting clustered inferences: 100%|██████████| 20/20 [00:00&lt;00:00, 707.80it/s]
+Fitting clustered inferences: 100%|██████████| 20/20 [00:00&lt;00:00, 555.76it/s]
 </pre></div>
 </div>
 <p>Visualizing the support estimated by EnCluDL</p>
@@ -891,8 +893,8 @@ conservative (see Results).</p>
 </aside>
 </aside>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 23.464 seconds)</p>
-<p><strong>Estimated memory usage:</strong>  223 MB</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 24.594 seconds)</p>
+<p><strong>Estimated memory usage:</strong>  228 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-2d-simulation-example-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/59b9ef2de24bb63af60069439f8c75cd/plot_2D_simulation_example.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_2D_simulation_example.ipynb</span></code></a></p>

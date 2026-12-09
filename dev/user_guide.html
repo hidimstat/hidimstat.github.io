@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=d2d258e8" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -41,7 +42,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="_static/documentation_options.js?v=e42eb82b"></script>
+    <script src="_static/documentation_options.js?v=9acfc3bf"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -639,7 +640,16 @@ document.write(`
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="visualization.html">5. Tools for visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">5. Tools for visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#partial-dependence-plots-pdp">5.1. Partial Dependence Plots (PDP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#using-pdp-with-hidimstat">5.2. Using PDP with Hidimstat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#limitations-of-pdp">5.3. Limitations of PDP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#accumulated-local-effects-ale">5.4. Accumulated Local Effects (ALE)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#using-ale-with-hidimstat">5.5. Using ALE with Hidimstat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#limitations-of-ale">5.6. Limitations of ALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visualization.html#references">5.7. References</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="grouping.html">6. Measuring the importance of feature groups</a></li>
 <li class="toctree-l1"><a class="reference internal" href="high_dimension.html">7. Inference in high dimension</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="high_dimension.html#naive-inference-in-high-dimension-is-ill-posed">7.1. Naive inference in high dimension is ill-posed</a></li>

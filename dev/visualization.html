@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=d2d258e8" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -41,12 +42,13 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="_static/documentation_options.js?v=e42eb82b"></script>
+    <script src="_static/documentation_options.js?v=9acfc3bf"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=eaa0aa5c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'visualization';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
@@ -525,6 +527,198 @@ document.write(`
                   
   <section id="tools-for-visualization">
 <span id="visualization"></span><h1><span class="section-number">5. </span>Tools for visualization<a class="headerlink" href="#tools-for-visualization" title="Link to this heading">#</a></h1>
+<p>Partial Dependence Plots (PDP) and Accumulated Local Effects (ALE) are
+model-agnostic visualization tools. They show how the predictions of a fitted
+model change when one feature of interest varies. Unlike
+variable importance methods, which yield a global importance estimate per feature,
+they describe the shape of the local effect of a feature on the target outcome.</p>
+<section id="partial-dependence-plots-pdp">
+<h2><span class="section-number">5.1. </span>Partial Dependence Plots (PDP)<a class="headerlink" href="#partial-dependence-plots-pdp" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(\mu\)</span> be a fitted model, <span class="math notranslate nohighlight">\(j\)</span> the feature of interest, and
+<span class="math notranslate nohighlight">\(X^{-j}\)</span> the remaining features. The partial dependence of <span class="math notranslate nohighlight">\(\mu\)</span>
+on feature <span class="math notranslate nohighlight">\(j\)</span> at value <span class="math notranslate nohighlight">\(x\)</span> is the prediction obtained when
+feature <span class="math notranslate nohighlight">\(j\)</span> is fixed to <span class="math notranslate nohighlight">\(x\)</span> and the other features are averaged
+over their marginal distribution:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{PD}_j(x) = \mathbb{E}_{X^{-j}} \left[ \mu(X^j=x, X^{-j}) \right]
+= \int \mu(X^j=x, x^{-j}) \, d\mathbb{P}(x^{-j}).\]</div>
+<p>In practice, the expectation is replaced by an empirical mean over the
+<span class="math notranslate nohighlight">\(n\)</span> samples of a dataset. For each value <span class="math notranslate nohighlight">\(x\)</span> of a grid:</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\mathrm{PD}}_j(x) = \frac{1}{n} \sum_{i=1}^{n} \mu(x, x_i^{-j}).\]</div>
+<p>Plotting <span class="math notranslate nohighlight">\(\widehat{\mathrm{PD}}_j\)</span> against the grid gives the
+PDP (Friedman<a class="footnote-reference brackets" href="#footcite-friedman2001pdp" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>).</p>
+</section>
+<section id="using-pdp-with-hidimstat">
+<h2><span class="section-number">5.2. </span>Using PDP with Hidimstat<a class="headerlink" href="#using-pdp-with-hidimstat" title="Link to this heading">#</a></h2>
+<p>To illustrate PDP, we generate two independent features <span class="math notranslate nohighlight">\(X_1\)</span> and
+<span class="math notranslate nohighlight">\(X_2\)</span>, and a target that depends on both:
+<span class="math notranslate nohighlight">\(y = X_1^2 + X_2 + \varepsilon\)</span>. A random forest is trained on this
+data, and we look at the PDP of the first feature, <span class="math notranslate nohighlight">\(X_1\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hidimstat.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">PDP</span>
+
+<span class="n">generator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"X1"</span><span class="p">,</span> <span class="s2">"X2"</span><span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="s2">"X1"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">X</span><span class="p">[</span><span class="s2">"X2"</span><span class="p">]</span> <span class="o">+</span> <span class="n">generator</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="n">pdp</span> <span class="o">=</span> <span class="n">PDP</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="n">pdp_axes</span> <span class="o">=</span> <span class="n">pdp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X_test</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">features</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>(<a class="reference download internal" download="" href="_downloads/ec8b824d7f7a81fa392e33af167cc247/visualization-1.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>)</p>
+<figure class="align-default">
+<img alt="_images/visualization-1.png" class="plot-directive" src="_images/visualization-1.png" />
+</figure>
+<p>As expected, the curve is a parabola showing that PDP recovers
+the quadratic effect of <span class="math notranslate nohighlight">\(X_1\)</span>. Since the features are
+independent, averaging over the other feature does not create
+unrealistic samples, and the PDP can be read as the effect of
+<span class="math notranslate nohighlight">\(X_1\)</span> on the prediction.
+You can find <a class="reference internal" href="generated/gallery/examples/plot_partial_dependency_plot.html#sphx-glr-generated-gallery-examples-plot-partial-dependency-plot-py"><span class="std std-ref">another example</span></a>
+in our Examples Gallery.</p>
+</section>
+<section id="limitations-of-pdp">
+<h2><span class="section-number">5.3. </span>Limitations of PDP<a class="headerlink" href="#limitations-of-pdp" title="Link to this heading">#</a></h2>
+<p>The PDP averages over the marginal distribution of <span class="math notranslate nohighlight">\(X^{-j}\)</span>, which
+implicitly assumes that feature <span class="math notranslate nohighlight">\(j\)</span> is independent of the other features.
+When this does not hold, two problems arise:</p>
+<ul class="simple">
+<li><p><strong>Extrapolation</strong>: Setting <span class="math notranslate nohighlight">\(X^j=x\)</span> for every sample creates
+combinations of values that are unlikely or impossible (for instance, a
+100 <span class="math notranslate nohighlight">\(\mathrm{m}^2\)</span> apartment with 10 bedrooms). The model is then
+evaluated in regions of the feature space where it has seen no training data,
+and its predictions there are unreliable.</p></li>
+<li><p><strong>Mixed effects</strong>: When <span class="math notranslate nohighlight">\(X^j\)</span> is correlated with other features, the
+model may use it as a proxy for them. An analysis could wrongly conclude
+that <span class="math notranslate nohighlight">\(X_2\)</span> directly drives the target. The resulting curve mixes the
+effect of the feature with that of its correlated neighbors and with
+out-of-distribution artifacts.</p></li>
+<li><p><strong>Reliability</strong>: The PDP may be unreliable in low-density regions, which is
+why the library also plots the marginal distribution of the feature in a
+strip on top of the PDP curve.</p></li>
+</ul>
+<p>Averaging also hides heterogeneity: opposite effects across samples can
+cancel out and yield a misleadingly flat PDP.</p>
+</section>
+<section id="accumulated-local-effects-ale">
+<h2><span class="section-number">5.4. </span>Accumulated Local Effects (ALE)<a class="headerlink" href="#accumulated-local-effects-ale" title="Link to this heading">#</a></h2>
+<p>Accumulated Local Effects, proposed in
+Apley and Zhu<a class="footnote-reference brackets" href="#footcite-apley2020accumulatedlocaleffects" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>, address the extrapolation issue
+by relying on the conditional distribution of the other features. Instead of
+predicting at an unrealistic point, ALE measures how the prediction changes
+when feature <span class="math notranslate nohighlight">\(j\)</span> varies locally, only among samples whose
+<span class="math notranslate nohighlight">\(X^j\)</span> is already close to that value. These local effects are then
+accumulated.</p>
+<p>Let <span class="math notranslate nohighlight">\(z\)</span> be a value of feature <span class="math notranslate nohighlight">\(j\)</span>. The local effect at
+<span class="math notranslate nohighlight">\(z\)</span> is the rate of change of the prediction with respect to
+<span class="math notranslate nohighlight">\(X^j\)</span>, <span class="math notranslate nohighlight">\(\partial \mu(X) / \partial X^j\)</span>, evaluated only among
+samples very close to <span class="math notranslate nohighlight">\(z\)</span>. The other features are
+averaged over their distribution given <span class="math notranslate nohighlight">\(X^j = z\)</span>, so that only realistic
+combinations of values are considered. Summing these local effects for
+<span class="math notranslate nohighlight">\(z\)</span> going from a lower bound <span class="math notranslate nohighlight">\(z_0\)</span> of the support of <span class="math notranslate nohighlight">\(X^j\)</span>
+up to <span class="math notranslate nohighlight">\(x\)</span> gives:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{ALE}_j(x) = \int_{z_{0}}^{x}
+\mathbb{E}\left[ \frac{\partial \mu(X)}{\partial X^j} \,\middle|\, X^j = z \right] dz
+- c,\]</div>
+<p>where <span class="math notranslate nohighlight">\(c\)</span> is a constant such that
+<span class="math notranslate nohighlight">\(\mathbb{E}[\mathrm{ALE}_j(X^j)] = 0\)</span>.</p>
+<p>For estimation, the range of <span class="math notranslate nohighlight">\(X^j\)</span> is split into <span class="math notranslate nohighlight">\(K\)</span> intervals
+(bins) <span class="math notranslate nohighlight">\(]z_{k-1}, z_k]\)</span> defined by quantiles. Let <span class="math notranslate nohighlight">\(n_k\)</span> be the
+number of samples in bin <span class="math notranslate nohighlight">\(k\)</span>, and <span class="math notranslate nohighlight">\(k(x)\)</span> the index of the bin
+containing <span class="math notranslate nohighlight">\(x\)</span>. The local effect in each bin is the average
+finite difference of the prediction, obtained by moving each sample from one
+edge of its bin to the other while keeping its other features unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\widehat{\mathrm{ALE}}_j(x) = \sum_{k=1}^{k(x)} \frac{1}{n_k}
+\sum_{i : x_i^j \in ]z_{k-1}, z_k]}
+\left[ \mu(z_k, x_i^{-j}) - \mu(z_{k-1}, x_i^{-j}) \right] - \hat{c}.\]</div>
+<p>Because predictions are only compared for samples that are near each other,
+the model is never evaluated far from the data. The resulting curve is
+centered: it shows the effect relative to the average prediction.</p>
+</section>
+<section id="using-ale-with-hidimstat">
+<h2><span class="section-number">5.5. </span>Using ALE with Hidimstat<a class="headerlink" href="#using-ale-with-hidimstat" title="Link to this heading">#</a></h2>
+<p>To illustrate ALE, we generate two strongly correlated features
+<span class="math notranslate nohighlight">\(X_1\)</span> and <span class="math notranslate nohighlight">\(X_2\)</span>, where the target depends only on <span class="math notranslate nohighlight">\(X_1\)</span>
+(<span class="math notranslate nohighlight">\(y = X_1^2 + \varepsilon\)</span>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hidimstat.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALE</span>
+
+<span class="n">X1</span> <span class="o">=</span> <span class="n">generator</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">X2</span> <span class="o">=</span> <span class="n">X1</span> <span class="o">+</span> <span class="n">generator</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>  <span class="c1"># strongly correlated with X1</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">X1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">generator</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"X1"</span><span class="p">:</span> <span class="n">X1</span><span class="p">,</span> <span class="s2">"X2"</span><span class="p">:</span> <span class="n">X2</span><span class="p">})</span>
+
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">max_features</span><span class="o">=</span><span class="s2">"sqrt"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="n">ale</span> <span class="o">=</span> <span class="n">ALE</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="n">ale_axes</span> <span class="o">=</span> <span class="n">ale</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">X_test</span><span class="p">,</span> <span class="n">features</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">grid_resolution</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">confidence_level</span><span class="o">=</span><span class="mi">0</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>(<a class="reference download internal" download="" href="_downloads/340a6d68272f6cebf43c785b49f13082/visualization-2.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>)</p>
+<figure class="align-default">
+<img alt="_images/visualization-2.png" class="plot-directive" src="_images/visualization-2.png" />
+</figure>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">grid_resolution</span></code> controls the number of bins <span class="math notranslate nohighlight">\(K\)</span>, and
+<code class="docutils literal notranslate"><span class="pre">confidence_level</span></code> the level of the confidence band.
+Since <span class="math notranslate nohighlight">\(y\)</span> does not depend directly on <span class="math notranslate nohighlight">\(X_2\)</span>,
+the ALE of <span class="math notranslate nohighlight">\(X_2\)</span> is almost flat around zero: it
+isolates the direct contribution of <span class="math notranslate nohighlight">\(X_2\)</span> by blocking the effect of
+<span class="math notranslate nohighlight">\(X_1\)</span>. Note that ALE curves are centered, so their vertical scale differs
+from the PDP plotted on the same data by the mean prediction. Local effects are estimated in regions
+that depend on the data, so the ALE of a feature in sparsely populated
+regions of the space should be interpreted with caution, which is why the
+marginal distribution is also plotted for ALE. You can find
+a <a class="reference internal" href="generated/gallery/examples/plot_comparison_pdp_ale.html#sphx-glr-generated-gallery-examples-plot-comparison-pdp-ale-py"><span class="std std-ref">comparison of PDP and ALE</span></a>
+in our Examples Gallery.</p>
+</section>
+<section id="limitations-of-ale">
+<h2><span class="section-number">5.6. </span>Limitations of ALE<a class="headerlink" href="#limitations-of-ale" title="Link to this heading">#</a></h2>
+<p>ALE is more robust to correlated features, but it has its own limitations:</p>
+<ul class="simple">
+<li><p><strong>Categorical features</strong>: ALE accumulates differences along an ordered axis,
+which requires the feature values to be ordered and the differences between
+neighbors to be meaningful. For nominal categories there is no natural order.
+Apley and Zhu<a class="footnote-reference brackets" href="#footcite-apley2020accumulatedlocaleffects" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> suggest ordering categories by
+the similarity of the distributions of the other features, but the result
+depends on this arbitrary choice, and the notion of “local” change is less
+interpretable. Categories with few samples also yield unstable estimates.
+PDP is more natural in this case as it simply evaluates each category.</p></li>
+<li><p><strong>Binning sensitivity</strong>: Results depend on the number of bins. Too few bins
+smooth out the effect, while too many leave sparse bins with noisy estimates.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2><span class="section-number">5.7. </span>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id4">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-friedman2001pdp" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Jerome H. Friedman. Greedy function approximation: a gradient boosting machine. <em>The Annals of Statistics</em>, 29(5):1189–1232, 2001. <a class="reference external" href="https://doi.org/10.1214/aos/1013203451">doi:10.1214/aos/1013203451</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-apley2020accumulatedlocaleffects" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<p>Daniel W. Apley and Jingyu Zhu. Visualizing the effects of predictor variables in black box supervised learning models. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em>, 82(4):1059–1086, 2020.</p>
+</aside>
+</aside>
+</div>
+</section>
 </section>
 
 
@@ -564,6 +758,24 @@ document.write(`
               
                 <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-dependence-plots-pdp">5.1. Partial Dependence Plots (PDP)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-pdp-with-hidimstat">5.2. Using PDP with Hidimstat</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-of-pdp">5.3. Limitations of PDP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accumulated-local-effects-ale">5.4. Accumulated Local Effects (ALE)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ale-with-hidimstat">5.5. Using ALE with Hidimstat</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-of-ale">5.6. Limitations of ALE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">5.7. References</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
