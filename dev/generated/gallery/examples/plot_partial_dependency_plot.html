@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=9acfc3bf"></script>
+    <script src="../../../_static/documentation_options.js?v=9ce6e127"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -532,13 +532,13 @@ to download the full example code.</p>
 <p>This example demonstrates how to create Partial Dependency Plots (PDPs). This
 visualization method allows you to examine a model’s dependence on a single feature or
 a pair of features. The underlying implementation is built upon
-<a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.inspection.partial_dependence.html#sklearn.inspection.partial_dependence" title="(in scikit-learn v1.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.inspection.partial_dependence()</span></code></a>, which calculates the dependence by taking the
+<a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.inspection.partial_dependence.html#sklearn.inspection.partial_dependence" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.inspection.partial_dependence()</span></code></a>, which calculates the dependence by taking the
 average response of an estimator across all possible values of the target feature(s).
 We’ll use the circles dataset to illustrate the basic usage.</p>
 <section id="loading-the-circles-dataset">
 <h2>Loading the circles dataset<a class="headerlink" href="#loading-the-circles-dataset" title="Link to this heading">#</a></h2>
-<p>We start by sampling a synthetic dataset using the <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_circles.html#sklearn.datasets.make_circles" title="(in scikit-learn v1.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_circles()</span></code></a> function from
-<a class="reference external" href="https://scikit-learn.org/stable/api/sklearn.datasets.html#module-sklearn.datasets" title="(in scikit-learn v1.9)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sklearn.datasets</span></code></a>.</p>
+<p>We start by sampling a synthetic dataset using the <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_circles.html#sklearn.datasets.make_circles" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_circles()</span></code></a> function from
+<a class="reference external" href="https://scikit-learn.org/stable/api/sklearn.datasets.html#module-sklearn.datasets" title="(in scikit-learn v1.10)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sklearn.datasets</span></code></a>.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_circles.html#sklearn.datasets.make_circles" title="sklearn.datasets.make_circles" class="sphx-glr-backref-module-sklearn-datasets sphx-glr-backref-type-py-function"><span class="n">make_circles</span></a>
@@ -564,7 +564,7 @@ We’ll use the circles dataset to illustrate the basic usage.</p>
 <p>Next, we train a model to solve the binary classification task presented by the
 non-linearly separable circles dataset. For this example, we’ll use a gradient
 boosted tree ensemble, specifically the
-<a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html#sklearn.ensemble.HistGradientBoostingClassifier" title="(in scikit-learn v1.9)"><code class="xref py py-class docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code></a> from scikit-learn.</p>
+<a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html#sklearn.ensemble.HistGradientBoostingClassifier" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">HistGradientBoostingClassifier</span></code></a> from scikit-learn.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html#sklearn.ensemble.HistGradientBoostingClassifier" title="sklearn.ensemble._hist_gradient_boosting.gradient_boosting.HistGradientBoostingClassifier" class="sphx-glr-backref-module-sklearn-ensemble-_hist_gradient_boosting-gradient_boosting sphx-glr-backref-type-py-class"><span class="n">HistGradientBoostingClassifier</span></a>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html#sklearn.metrics.roc_auc_score" title="sklearn.metrics.roc_auc_score" class="sphx-glr-backref-module-sklearn-metrics sphx-glr-backref-type-py-function"><span class="n">roc_auc_score</span></a>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html#sklearn.model_selection.train_test_split" title="sklearn.model_selection.train_test_split" class="sphx-glr-backref-module-sklearn-model_selection sphx-glr-backref-type-py-function"><span class="n">train_test_split</span></a>
@@ -616,7 +616,7 @@ estimated dependence might be unreliable due to a low density of training data.<
 <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show" class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">()</span>
 </pre></div>
 </div>
-<img src="../../../_images/sphx_glr_plot_partial_dependency_plot_003.png" srcset="../../../_images/sphx_glr_plot_partial_dependency_plot_003.png" alt="plot partial dependency plot" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.413 seconds)</p>
+<img src="../../../_images/sphx_glr_plot_partial_dependency_plot_003.png" srcset="../../../_images/sphx_glr_plot_partial_dependency_plot_003.png" alt="plot partial dependency plot" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.429 seconds)</p>
 <p><strong>Estimated memory usage:</strong>  236 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-partial-dependency-plot-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">

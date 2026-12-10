@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=9acfc3bf"></script>
+    <script src="../../../_static/documentation_options.js?v=9ce6e127"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -542,7 +542,7 @@ way, so that each step can be swapped for the variant that best matches a given
 problem.</p>
 <section id="loading-the-data">
 <h2>Loading the data<a class="headerlink" href="#loading-the-data" title="Link to this heading">#</a></h2>
-<p>We load the <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_circles.html#sklearn.datasets.make_circles" title="(in scikit-learn v1.9)"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_circles()</span></code></a> classification dataset and
+<p>We load the <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_circles.html#sklearn.datasets.make_circles" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_circles()</span></code></a> classification dataset and
 append noisy, uninformative features to it. The goal of the analysis is to
 recover the truly informative features (<span class="math notranslate nohighlight">\(X_0\)</span> and <span class="math notranslate nohighlight">\(X_1\)</span>) among the
 uninformative ones.</p>
@@ -704,25 +704,25 @@ available data, we repeat this procedure in a cross-validated manner with the
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  20%|██        | 1/5 [00:00&lt;00:00,  4.50it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00,  4.66it/s]
-Fitting estimators for each fold:  60%|██████    | 3/5 [00:00&lt;00:00,  4.52it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00,  4.58it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:01&lt;00:00,  4.54it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:01&lt;00:00,  4.55it/s]
+Fitting estimators for each fold:  20%|██        | 1/5 [00:00&lt;00:00,  4.29it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00,  4.44it/s]
+Fitting estimators for each fold:  60%|██████    | 3/5 [00:00&lt;00:00,  4.27it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00,  4.33it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:01&lt;00:00,  4.39it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:01&lt;00:00,  4.36it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 16.67it/s]
-Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 16.64it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 16.67it/s]
+Fitting importance estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 17.97it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 18.10it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 18.09it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:03&lt;00:13,  3.44s/it]
-Computing importance scores over folds:  40%|████      | 2/5 [00:06&lt;00:10,  3.36s/it]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:10&lt;00:06,  3.35s/it]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:13&lt;00:03,  3.33s/it]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:16&lt;00:00,  3.33s/it]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:16&lt;00:00,  3.34s/it]
+Computing importance scores over folds:  20%|██        | 1/5 [00:03&lt;00:14,  3.57s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:07&lt;00:10,  3.52s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:10&lt;00:06,  3.50s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:13&lt;00:03,  3.47s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:17&lt;00:00,  3.44s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:17&lt;00:00,  3.47s/it]
 </pre></div>
 </div>
 </section>
@@ -841,7 +841,7 @@ the scores, as described in <a class="reference internal" href="../../../concept
 <p>The <a class="reference internal" href="../../../user_guide.html#user-guide"><span class="std std-ref">user guide</span></a> covers these choices in depth, and each
 class in the <a class="reference internal" href="../../../api.html#api-documentation"><span class="std std-ref">API documentation</span></a> points to the
 publication it implements.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 24.882 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 25.376 seconds)</p>
 <p><strong>Estimated memory usage:</strong>  216 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-overview-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
