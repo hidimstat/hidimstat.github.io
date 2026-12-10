@@ -42,12 +42,13 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="_static/documentation_options.js?v=530531f9"></script>
+    <script src="_static/documentation_options.js?v=ad996b66"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=eaa0aa5c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'grouping';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
@@ -464,9 +465,7 @@ document.write(`
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="visualization.html">5. Tools for visualization</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Measuring the importance of feature groups</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="high_dimension.html">7. Inference in high dimension</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="simple">
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="high_dimension.html">7. Inference in high dimension</a></li>
 </ul>
 </div>
 </nav></div>
@@ -526,6 +525,107 @@ document.write(`
                   
   <section id="measuring-the-importance-of-feature-groups">
 <span id="grouping"></span><h1><span class="section-number">6. </span>Measuring the importance of feature groups<a class="headerlink" href="#measuring-the-importance-of-feature-groups" title="Link to this heading">#</a></h1>
+<section id="why-measure-importance-per-group">
+<h2><span class="section-number">6.1. </span>Why measure importance per group?<a class="headerlink" href="#why-measure-importance-per-group" title="Link to this heading">#</a></h2>
+<p>Strongly correlated features can each receive a low conditional importance, even
+when they are highly predictive together, because each one can largely be
+replaced by the others.
+For a group <span class="math notranslate nohighlight">\(G\)</span>, the question becomes whether the features of <span class="math notranslate nohighlight">\(G\)</span>
+bring information on top of the features outside <span class="math notranslate nohighlight">\(G\)</span>. The corresponding
+null hypothesis is that the target is independent of <span class="math notranslate nohighlight">\(X^G\)</span> given
+<span class="math notranslate nohighlight">\(X^{-G}\)</span>. Grouping therefore helps when redundant features are placed in
+the same group. A group whose information is also carried by features outside of
+it can still receive a low importance.</p>
+<p>Groups can come from prior knowledge, such as measurements of the same object or
+genes of a pathway, see Chamma <em>et al.</em><a class="footnote-reference brackets" href="#footcite-chamma-aaai2024" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p>We illustrate this on the Iris dataset, to which we add a spurious feature built
+from the petal measurements and some noise:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_iris</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_iris</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spurious</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spurious</span> <span class="o">+=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scale</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">spurious</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">X</span><span class="p">,</span> <span class="n">spurious</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="defining-the-groups">
+<h2><span class="section-number">6.2. </span>Defining the groups<a class="headerlink" href="#defining-the-groups" title="Link to this heading">#</a></h2>
+<p>Groups are passed through the <code class="docutils literal notranslate"><span class="pre">feature_groups</span></code> parameter, a dictionary that
+maps each group name to the list of its columns. Use column indices when <code class="docutils literal notranslate"><span class="pre">X</span></code>
+is a NumPy array, and column names when it is a pandas DataFrame:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">feature_groups</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sepal"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"petal"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]}</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">feature_groups</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>, each feature forms its own group. This is used
+as follows:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">KFold</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hidimstat</span><span class="w"> </span><span class="kn">import</span> <span class="n">CFICV</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cv</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cfi</span> <span class="o">=</span> <span class="n">CFICV</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">estimators</span><span class="o">=</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">scoring</span><span class="o">=</span><span class="s2">"log_loss"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">feature_groups</span><span class="o">=</span><span class="n">feature_groups</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">importances</span> <span class="o">=</span> <span class="n">cfi</span><span class="o">.</span><span class="n">fit_importance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">importances</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># (n_groups, n_folds)</span>
+</pre></div>
+</div>
+<p>The conclusion to the variable importance scores
+applies to the group as a whole: a significant group does not
+imply that each of its features is important.</p>
+</section>
+<section id="other-group-importance-methods">
+<h2><span class="section-number">6.3. </span>Other group importance methods<a class="headerlink" href="#other-group-importance-methods" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">feature_groups</span></code> parameter is shared by the perturbation-based methods,
+such as <a class="reference internal" href="generated/api/class/hidimstat.PFI.html#hidimstat.PFI" title="hidimstat.PFI"><code class="xref py py-class docutils literal notranslate"><span class="pre">hidimstat.PFI</span></code></a> and <a class="reference internal" href="generated/api/class/hidimstat.LOCO.html#hidimstat.LOCO" title="hidimstat.LOCO"><code class="xref py py-class docutils literal notranslate"><span class="pre">hidimstat.LOCO</span></code></a>, and their
+cross-validated versions. They answer different questions:
+<a class="reference internal" href="model_agnostic_methods/permutation_feature_importance.html#permutation-feature-importance"><span class="std std-ref">PFI</span></a> permutes a group independently of
+the other features, which breaks the dependence between groups and can give
+importance to features that are only correlated with predictive ones
+<a class="footnote-reference brackets" href="#footcite-hooker2021extrapolationpfi" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
+<a class="reference internal" href="model_agnostic_methods/leave_one_covariate_out.html#leave-one-covariate-out"><span class="std std-ref">LOCO</span></a> instead refits the model without the group.</p>
+</section>
+<section id="choosing-the-groups">
+<h2><span class="section-number">6.4. </span>Choosing the groups<a class="headerlink" href="#choosing-the-groups" title="Link to this heading">#</a></h2>
+<p>Groups should be defined without looking at the target on the test data,
+otherwise the p-values may no longer be valid. Ideally, strongly correlated
+features belong to the same group. When no natural grouping exists, groups can
+be learned by clustering the features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="high_dimension.html#high-dimension"><span class="std std-ref">Inference in high dimension</span></a>, for clustering-based
+grouping</p></li>
+</ul>
+</div>
+<aside class="topic">
+<p class="topic-title"><strong>Full example</strong></p>
+<p>See the following example for a full file running the analysis:
+<a class="reference internal" href="generated/gallery/examples/plot_importance_classification_iris.html#sphx-glr-generated-gallery-examples-plot-importance-classification-iris-py"><span class="std std-ref">Measuring Individual and Group Variable Importance for Classification</span></a></p>
+</aside>
+</section>
+<section id="references">
+<h2><span class="section-number">6.5. </span>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id3">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-chamma-aaai2024" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Ahmad Chamma, Bertrand Thirion, and Denis Engemann. Variable importance in high-dimensional settings requires grouping. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 38(10):11195–11203, 2024. <a class="reference external" href="https://doi.org/10.1609/aaai.v38i10.28997">doi:10.1609/aaai.v38i10.28997</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-hooker2021extrapolationpfi" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Giles Hooker, Lucas Mentch, and Siyu Zhou. Unrestricted permutation forces extrapolation: variable importance requires at least one more model, or there is no free variable importance. <em>Statistics and Computing</em>, 31(6):82, 2021. <a class="reference external" href="https://doi.org/10.1007/s11222-021-10057-z">doi:10.1007/s11222-021-10057-z</a>.</p>
+</aside>
+</aside>
+</div>
+</section>
 </section>
 
 
@@ -565,6 +665,22 @@ document.write(`
               
                 <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-measure-importance-per-group">6.1. Why measure importance per group?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-the-groups">6.2. Defining the groups</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-group-importance-methods">6.3. Other group importance methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-groups">6.4. Choosing the groups</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">6.5. References</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
