@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=9ce6e127"></script>
+    <script src="../../../_static/documentation_options.js?v=530531f9"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -559,6 +559,7 @@ samples depending on the number of features due to computation time increase.</p
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Checkpoint 'tabicl-regressor-v2-20260212.ckpt' not cached.
  Downloading from Hugging Face Hub (jingang/TabICL).
 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Model accuracy on the test data 0.815.
 </pre></div>
 </div>
@@ -586,6 +587,8 @@ which lets us compute feature importance as easily as follows:</p>
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/joblib/externals/loky/process_executor.py:752: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/joblib/externals/loky/process_executor.py:752: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
   warnings.warn(
 </pre></div>
 </div>
@@ -626,8 +629,8 @@ based on the conditional samplers fitted with CFI.</p>
 </div>
 <p>As you can see from the timer under, even with 500 samples and 9 features,
 running TabICL on the CPU is slow. Using a GPU would allow for an important speedup.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 48.068 seconds)</p>
-<p><strong>Estimated memory usage:</strong>  1583 MB</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 46.403 seconds)</p>
+<p><strong>Estimated memory usage:</strong>  1584 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-advanced-tabicl-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/55f7b5dd60ab2c07763fe0b84756077f/plot_advanced_tabicl.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_advanced_tabicl.ipynb</span></code></a></p>

@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=9ce6e127"></script>
+    <script src="../../../_static/documentation_options.js?v=530531f9"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -560,7 +560,7 @@ document.write(`
 <h1>SelectorMixin<a class="headerlink" href="#selectormixin" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="hidimstat.feature_selection.selector.SelectorMixin">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">hidimstat.feature_selection.selector.</span></span><span class="sig-name descname"><span class="pre">SelectorMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/feature_selection/selector.py#L12-L73"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.feature_selection.selector.SelectorMixin" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">hidimstat.feature_selection.selector.</span></span><span class="sig-name descname"><span class="pre">SelectorMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/feature_selection/selector.py#L11-L85"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.feature_selection.selector.SelectorMixin" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
 <p>Mixin class for feature selection based on different strategies.</p>
 <p>This class defines the fit strategy for all selection methods,
@@ -572,7 +572,7 @@ values from which p-values are computed for selection.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>estimator: variable importance estimator</strong></dt><dd><p>The estimator that will be used to perform feature selection. Must derive from
+<dt><strong>estimator: hidimstat-compatible variable importance estimator</strong></dt><dd><p>The estimator that will be used to perform feature selection. Must derive from
 hidimstat.BaseVariableImportance. For perturbation-based estimators, such as
 PFI / CFI / LOCI / LOCO, please use the cross-validated alternative (PFICV etc.)
 for a proper feature importance estimation. Automatic fallback to the cross-validated
@@ -588,10 +588,28 @@ alternative is executed with a warning.</p>
 </dd>
 </dl>
 </dd>
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>estimator_: hidimstat-compatible variable importance estimator</strong></dt><dd><p>The fitted instance of <cite>estimator</cite> attribute.</p>
+</dd>
 </dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>fit(X, y)</strong></p></td>
+<td><p>Fits estimator on input data.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>transform(X, y)</strong></p></td>
+<td><p>Perform feature selection on input data from fitted estimator.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <dl class="py method">
 <dt class="sig sig-object py" id="hidimstat.feature_selection.selector.SelectorMixin.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/feature_selection/selector.py#L39-L41"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.feature_selection.selector.SelectorMixin.__init__" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/feature_selection/selector.py#L50-L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.feature_selection.selector.SelectorMixin.__init__" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
