@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>under development (0.4.1.dev) &#8212; HiDimStat</title>
+    <title>Version 0.6.0 (under dev) &#8212; HiDimStat</title>
   
   
   
@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../_static/documentation_options.js?v=ad996b66"></script>
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -464,7 +464,7 @@ document.write(`
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page">under...</li>
+    <li class="breadcrumb-item active" aria-current="page">Version...</li>
   </ul>
 </nav>
 </div>
@@ -481,30 +481,10 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="under-development-0-4-1-dev">
-<h1>under development (0.4.1.dev)<a class="headerlink" href="#under-development-0-4-1-dev" title="Link to this heading">#</a></h1>
+  <section id="version-0-6-0-under-dev">
+<h1>Version 0.6.0 (under dev)<a class="headerlink" href="#version-0-6-0-under-dev" title="Link to this heading">#</a></h1>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> Add the holdout randomization test (HRT). As a side effect, <code class="docutils literal notranslate"><span class="pre">nadeau_bengio_ttest</span></code> loses its <code class="docutils literal notranslate"><span class="pre">axis</span></code> argument and now always reduces over the last axis (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/754">#754</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Removed unnecessary warning in <code class="docutils literal notranslate"><span class="pre">fit_importance</span></code> when (X, y) are passed to estimators that don’t need it to compute importance scores (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/804">#804</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated feature importance functions such as <code class="docutils literal notranslate"><span class="pre">cfi_importance</span></code> to be removed in v0.6 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/783">#783</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Removed deprecated classes <code class="docutils literal notranslate"><span class="pre">CluDL</span></code> and <code class="docutils literal notranslate"><span class="pre">EnCluDL</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/807">#807</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated <code class="docutils literal notranslate"><span class="pre">method</span></code> and <code class="docutils literal notranslate"><span class="pre">loss</span></code> parameters of classes to replace with sklearn compatible <code class="docutils literal notranslate"><span class="pre">scoring</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/787">#787</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Re-orded class inheritance with <code class="docutils literal notranslate"><span class="pre">GroupVariableImportanceMixin</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/788">#788</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Added an example giving an overview of a feature importance analysis with <code class="docutils literal notranslate"><span class="pre">hidimstat</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/800">#800</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">API</span> Added sklearn-compatible feature selectors (SelectTopK / PValueSelect / FDRSelect / FWERSelect) (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/824">#824</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Moved parameter checks to <code class="docutils literal notranslate"><span class="pre">fit()</span></code> and <code class="docutils literal notranslate"><span class="pre">importance()</span></code> methods (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/827">#827</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Swapped ModelXKnockoffs importance dimensions for API consistencies (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/825">#825</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Exposing fitted conditional samplers and adding a <code class="docutils literal notranslate"><span class="pre">feature_predictability_</span></code> attribute in CFI (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/829">#829</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deleted custom <code class="docutils literal notranslate"><span class="pre">_check_fit()</span></code> method for more sklearn compliance (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/834">#834</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Added upper bound to pandas version due to sklearn incompatibility (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/840">#840</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Reworked landing page of hidimstat website (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/841">#841</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Added an onboarding document for new maintainers (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/838">#838</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> introduced an example to interface TabICL with the library (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/716">#716</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Reduced warnings in test suite (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/847">#847</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> adding a PyTorch / Skorch example to the documentation (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/664">#664</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>)</p></li>
-</ul>
 </section>
 </section>
 

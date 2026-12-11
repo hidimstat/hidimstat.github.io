@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../_static/documentation_options.js?v=ad996b66"></script>
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,12 +52,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Version 0.4.0" href="v0.4.0.html" />
+    <link rel="next" title="Version 0.5.0" href="v0.5.0.html" />
     <link rel="prev" title="Glossary and Notations" href="../glossary_and_notations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -438,6 +438,7 @@ document.write(`
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="v0.5.0.html">Version 0.5.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="v0.4.0.html">Version 0.4.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="v0.3.1.html">Version 0.3.1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="v0.3.0.html">Version 0.3.0</a></li>
@@ -497,7 +498,7 @@ document.write(`
                   
   <section id="what-s-new">
 <span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
-<p>See the latest revision: <a class="reference internal" href="#latest-version"><span class="std std-ref">Version 0.4.0</span></a>.</p>
+<p>See the latest revision: <a class="reference internal" href="#latest-version"><span class="std std-ref">Version 0.5.0</span></a>.</p>
 <p>Each entry is tagged with one of the following categories:</p>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> — new functionality</p></li>
@@ -507,34 +508,82 @@ document.write(`
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> — CI, testing, maintenance, dependencies</p></li>
 </ul>
 </section>
-<section id="under-development-0-4-1-dev">
-<span id="changelog"></span><h1>under development (0.4.1.dev)<a class="headerlink" href="#under-development-0-4-1-dev" title="Link to this heading">#</a></h1>
+<section id="version-0-6-0-under-dev">
+<span id="changelog"></span><h1>Version 0.6.0 (under dev)<a class="headerlink" href="#version-0-6-0-under-dev" title="Link to this heading">#</a></h1>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading">#</a></h2>
+</section>
+</section>
+<section id="version-0-5-0">
+<span id="latest-version"></span><span id="v0-5-0"></span><h1>Version 0.5.0<a class="headerlink" href="#version-0-5-0" title="Link to this heading">#</a></h1>
+<section id="id1">
+<h2>Changes<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Fixed an issue with doc publication after a push on main (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/745">#745</a>, <a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/749">#749</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Fixed a math formatting issue in Total Sobol Index page (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/747">#747</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Allow unfitted estimators for CFI (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/751">#751</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> Add the holdout randomization test (HRT). As a side effect, <code class="docutils literal notranslate"><span class="pre">nadeau_bengio_ttest</span></code> loses its <code class="docutils literal notranslate"><span class="pre">axis</span></code> argument and now always reduces over the last axis (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/754">#754</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Removed unnecessary warning in <code class="docutils literal notranslate"><span class="pre">fit_importance</span></code> when (X, y) are passed to estimators that don’t need it to compute importance scores (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/804">#804</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated feature importance functions such as <code class="docutils literal notranslate"><span class="pre">cfi_importance</span></code> to be removed in v0.6 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/783">#783</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Removed deprecated classes <code class="docutils literal notranslate"><span class="pre">CluDL</span></code> and <code class="docutils literal notranslate"><span class="pre">EnCluDL</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/807">#807</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated <code class="docutils literal notranslate"><span class="pre">method</span></code> and <code class="docutils literal notranslate"><span class="pre">loss</span></code> parameters of classes to replace with sklearn compatible <code class="docutils literal notranslate"><span class="pre">scoring</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/787">#787</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Re-orded class inheritance with <code class="docutils literal notranslate"><span class="pre">GroupVariableImportanceMixin</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/788">#788</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Removed long and obscure zip on test parameters (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/755">#755</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Simplified the release guide and integrated it in the Dev doc (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/757">#757</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Replaced deterministic seed with rng fixture in tests (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/759">#759</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Reduced code repetition in tests with fixtures (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/761">#761</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Tests aren’t run for draft PRs (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/763">#763</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Fixed null condition when checking for draft PR on main branch (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/765">#765</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Updated broken link in “Useful links for release” page of dev doc (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/767">#767</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Added missing tests for _utils/docstring.py (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/773">#773</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> LOCI now uses marginal probability in binary classification (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/774">#774</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Run tests on code snippets of documentation (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/777">#777</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Completed page on statistical guarantees for variable selection in User guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/780">#780</a> by <a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Fixing formatting issues in examples (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/781">#781</a> by <a class="reference external" href="https://github.com/jeromedockes">Jérôme Dockès</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Fixing a broken link in the readme (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/784">#784</a> by <a class="reference external" href="https://github.com/rcap107">Riccardo Cappuzzo</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Completed page on LOCI in User guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/792">#792</a> by <a class="reference external" href="https://github.com/AngelReyero">Ángel Reyero Lobo</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> User guide style homogenization (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/793">#793</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Fixed flaky tests (desparsified lasso, cludl_temporal, encluvi_spatial) (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/794">#794</a> by <a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Removed code for sklearn less than 1.6 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/796">#796</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Switched from features_groups to feature_groups (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/797">#797</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Transferred doc build to Github (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/798">#798</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Added an example giving an overview of a feature importance analysis with <code class="docutils literal notranslate"><span class="pre">hidimstat</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/800">#800</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">API</span> Added sklearn-compatible feature selectors (SelectTopK / PValueSelect / FDRSelect / FWERSelect) (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/824">#824</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Moved parameter checks to <code class="docutils literal notranslate"><span class="pre">fit()</span></code> and <code class="docutils literal notranslate"><span class="pre">importance()</span></code> methods (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/827">#827</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Swapped ModelXKnockoffs importance dimensions for API consistencies (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/825">#825</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated feature importance functions such as <code class="docutils literal notranslate"><span class="pre">cfi_importance</span></code> to be removed in v0.6 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/801">#801</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Removed unnecessary warning in <code class="docutils literal notranslate"><span class="pre">fit_importance</span></code> when (X, y) are passed to estimators that don’t need it to compute importance scores (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/804">#804</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Automatically find the correct stacklevel for warnings (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/805">#805</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Removed deprecated classes <code class="docutils literal notranslate"><span class="pre">CluDL</span></code> and <code class="docutils literal notranslate"><span class="pre">EnCluDL</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/807">#807</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Added Tags to determine whether estimator needs data to compute importance scores (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/810">#810</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Increased test tolerance for test_desparsified_group_lasso (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/811">#811</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deprecated <code class="docutils literal notranslate"><span class="pre">method</span></code> and <code class="docutils literal notranslate"><span class="pre">loss</span></code> parameters of classes to replace with sklearn compatible <code class="docutils literal notranslate"><span class="pre">scoring</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/814">#814</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Re-orded class inheritance with <code class="docutils literal notranslate"><span class="pre">GroupVariableImportanceMixin</span></code> (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/817">#817</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Fixed doc citation for NB-ttest (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/819">#819</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> Added sklearn-compatible feature selectors (SelectTopK / PValueSelect / FDRSelect / FWERSelect) (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/824">#824</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Swapped ModelXKnockoffs importance dimensions for API consistencies (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/826">#826</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Moved parameter checks to <code class="docutils literal notranslate"><span class="pre">fit()</span></code> and <code class="docutils literal notranslate"><span class="pre">importance()</span></code> methods (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/828">#828</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Exposing fitted conditional samplers and adding a <code class="docutils literal notranslate"><span class="pre">feature_predictability_</span></code> attribute in CFI (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/829">#829</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Deleted custom <code class="docutils literal notranslate"><span class="pre">_check_fit()</span></code> method for more sklearn compliance (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/834">#834</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Added an onboarding document for new maintainers in dev doc (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/838">#838</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Added upper bound to pandas version due to sklearn incompatibility (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/840">#840</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Reworked landing page of hidimstat website (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/841">#841</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Added an onboarding document for new maintainers (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/838">#838</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> introduced an example to interface TabICL with the library (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/716">#716</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
-<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Reduced warnings in test suite (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/847">#847</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> adding a PyTorch / Skorch example to the documentation (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/664">#664</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>)</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Reduced warnings in test suite (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/847">#847</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Moved link checks to its own Github Actions scheduled workflow (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/848">#848</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Merged all dev contribution instructions into CONTRIBUTING.rst (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/850">#850</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Removed duplicate doc files and moved everything to docs/src/dev (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/852">#852</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Fixed wrong namings of private and public functions (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/854">#854</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Fixed incoherences in utility functions’ location (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/854">#854</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> PDP now displays marginal distribution of data instead of grid distribution in strip plots (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/860">#860</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Issue with orientation of boxplot in example (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/862">#862</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Fixing deployment of documentation on PR (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/866">#866</a> by <a class="reference external" href="https://github.com/Remi-Gau">Rémi Gau</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> PDP and marginal distribution plots now share axes (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/872">#872</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Completed the Visualization section of the User Guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/877">#877</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Fixed issue with pandas support in PDP and refactored the code (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/878">#878</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Added methods “fit()”, “importance()”, and “fit_importance()” to BaseVariableImportance (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/882">#882</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Completed docstrings for attributes and methods on entire library (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/886">#886</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Increased sklearn compliance for Selectors on attributes set during fitting (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/888">#888</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> Completed page on using groups for feature selection in User Guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/890">#890</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
+<li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Fixed bugs in test suite due to new sklearn version 1.10 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/892">#892</a> by <a class="reference external" href="https://github.com/GrituX">Marc Hulcelle</a>).</p></li>
 </ul>
 </section>
 </section>
 <section id="version-0-4-0">
-<span id="latest-version"></span><span id="v0-4-0"></span><h1>Version 0.4.0<a class="headerlink" href="#version-0-4-0" title="Link to this heading">#</a></h1>
+<span id="v0-4-0"></span><h1>Version 0.4.0<a class="headerlink" href="#version-0-4-0" title="Link to this heading">#</a></h1>
 <section id="highlights">
 <h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -543,8 +592,8 @@ document.write(`
 <li><p><strong>Documentation improvement</strong>: fixed missing docs, docstrings, faulty ones.</p></li>
 </ul>
 </section>
-<section id="id1">
-<h2>Changes<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h2>Changes<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Update version in doc’s dropdown menu to 0.3.1 (stable) and clean changelog (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/637">#637</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Fix bug in the KO methods: <code class="docutils literal notranslate"><span class="pre">threshold_mesh</span></code> was computed but not assigned to the variable (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/643">#643</a> by <a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a> amd <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
@@ -593,16 +642,16 @@ document.write(`
 </section>
 <section id="version-0-3-1">
 <span id="v0-3-1"></span><h1>Version 0.3.1<a class="headerlink" href="#version-0-3-1" title="Link to this heading">#</a></h1>
-<section id="id2">
-<h2>Highlights<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h2>Highlights<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Expanded user guide</strong> with new sections on Desparsified Lasso, Knockoffs, Permutation Feature Importance, D0CRT, and high-dimensional inference</p></li>
 <li><p><strong>Improved scikit-learn compatibility</strong> for some estimators (DesparsifiedLasso, ModelXKnockoff, PFI, BasePerturbation)</p></li>
 <li><p><strong>Updated dependencies</strong> following SPEC 0</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>Changes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>Changes<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> — can now be initialized with unfitted estimators. When this the case, the estimator will first be fitted before variable importance is estimated. (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/571">#571</a>)</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> — add Distilled Conditional Randomization Test (D0CRT) section in the user-guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/621">#621</a>)</p></li>
@@ -648,8 +697,8 @@ document.write(`
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> — Update dependencies following SPEC 0 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/527">#527</a>)</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>Contributors:<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h2>Contributors:<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a></p></li>
@@ -667,16 +716,16 @@ document.write(`
 <p class="admonition-title">Warning</p>
 <p>Major change in the API, that settles for using <code class="docutils literal notranslate"><span class="pre">.fit()</span></code>, <code class="docutils literal notranslate"><span class="pre">.importance()</span></code>, <code class="docutils literal notranslate"><span class="pre">.fdr_selection()</span></code> and <code class="docutils literal notranslate"><span class="pre">.fwer_selection()</span></code></p>
 </div>
-<section id="id5">
-<h2>Highlights<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h2>Highlights<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>New API</p></li>
 <li><p>New User Guide</p></li>
 <li><p>More examples</p></li>
 </ul>
 </section>
-<section id="id6">
-<h2>Changes<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h2>Changes<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> LOC0, CFI, CPI (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/372">#372</a>)</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Desparsified Lasso: (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/381">#381</a>)</p></li>
@@ -685,8 +734,8 @@ document.write(`
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> d0CRT (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/220">#220</a>)</p></li>
 </ul>
 </section>
-<section id="id7">
-<h2>Contributors:<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h2>Contributors:<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference external" href="https://github.com/alexblnn">Alexandre Blain</a></p></li>
@@ -727,11 +776,11 @@ document.write(`
       </div>
     </a>
     <a class="right-next"
-       href="v0.4.0.html"
+       href="v0.5.0.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Version 0.4.0</p>
+        <p class="prev-next-title">Version 0.5.0</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -754,26 +803,30 @@ document.write(`
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">What’s new</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#under-development-0-4-1-dev">under development (0.4.1.dev)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-6-0-under-dev">Version 0.6.0 (under dev)</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-5-0">Version 0.5.0</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changes</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-4-0">Version 0.4.0</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors">Contributors:</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-3-1">Version 0.3.1</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changes</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Contributors:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Contributors:</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-3-0">Version 0.3.0</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Changes</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Contributors:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Contributors:</a></li>
 </ul>
 </li>
 </ul>

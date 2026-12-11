@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../_static/documentation_options.js?v=ad996b66"></script>
+    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -450,7 +450,8 @@ document.write(`
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">How to create a release ?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="release_useful_links.html">Useful links for a release</a></li>
 <li class="toctree-l1"><a class="reference internal" href="developer_code_of_conduct.html">Contributor’s Code of Conduct</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Version 0.4.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Version 0.5.0</a></li>
+
 
 
 
@@ -576,52 +577,37 @@ have been removed.</p></li>
 <li><p>Update the changelog, contributor and version:</p>
 <ul>
 <li><p>Move the <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> in the directory <code class="docutils literal notranslate"><span class="pre">docs/src/whats_news/</span></code>
-and rename it according to the target version <cite>vX.Y.Z.rst</cite>
-.. code:</p>
+and rename it according to the target version <cite>vX.Y.Z.rst</cite></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mv</span> <span class="n">CHANGELOG</span><span class="o">.</span><span class="n">rst</span> <span class="n">docs</span><span class="o">/</span><span class="n">whats_news</span><span class="o">/</span><span class="n">vX</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">Z</span><span class="o">.</span><span class="n">rst</span>
 </pre></div>
 </div>
 </li>
-<li><p>Update symlink to latest version of the changelog:
-.. code:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>rm docs/src/whats_news/latest.rst``
-cd docs/src/whats_news/; ln -s ./vX.Y.Z.rst ./latest.rst
-</pre></div>
-</div>
-</li>
-<li><p>Replace <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> with an empty template of <code class="docutils literal notranslate"><span class="pre">hidimstat\docs\tools\_templates\CHANGELOG.rst</span></code>
-.. code:</p>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> with an empty template of <code class="docutils literal notranslate"><span class="pre">hidimstat\docs\tools\_templates\CHANGELOG.rst</span></code></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">docs</span>\<span class="n">tools</span>\<span class="n">_templates</span>\<span class="n">CHANGELOG</span><span class="o">.</span><span class="n">rst</span> <span class="o">.</span>\<span class="n">CHANGELOG</span><span class="o">.</span><span class="n">rst</span>
 </pre></div>
 </div>
 </li>
-<li><p>Change the version in this template and commit the modification</p></li>
+<li><p>Change the version in this template</p></li>
 <li><p>Create a new entry in <code class="docutils literal notranslate"><span class="pre">docs\src\whats_news\whats_news.rst</span></code></p></li>
-<li><p>Update the file <code class="docutils literal notranslate"><span class="pre">CONTRIBUTORS.rst</span></code> in the documentation
-.. code:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">docs</span>\<span class="n">src</span>\<span class="n">dev</span>\<span class="n">CONTRIBUTORS</span><span class="o">.</span><span class="n">rst</span> <span class="n">docs</span>\<span class="n">src</span>\<span class="n">whats_news</span>\<span class="n">CONTRIBUTORS</span><span class="o">.</span><span class="n">rst</span>
-</pre></div>
-</div>
-</li>
 <li><p>Update the file <code class="docutils literal notranslate"><span class="pre">docs\tools\version.json</span></code> which defines all the versions of the project.
 The first two elements indicate the development version and the last stable version.
 Write a new entry for the current version, update the last stable version, and the new dev version.</p></li>
-<li><p>Update symlink to stable version in the <a class="reference external" href="https://github.com/hidimstat/hidimstat.github.io">github branches repo</a>
-This update requires special authorization, so ask admins/main maintainers for edition authorization.</p></li>
 </ul>
 </li>
 <li><p>Create a tag and branches associate with the release.
 Please be aware that once you create the tag, the tag head will be detached from the release branch.
-If you have to make changes after this, update the tag as described in Step 8.
-.. code:</p>
+If you have to make changes after this, update the tag as described in Step 8.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>git commit --allow-empty-message -m 'release X.Y.Z'
+
 # minor release of the ongoing:
 git checkout -b release_X.Y.(Z+1) # Create a branch
 git tag X.Y.(Z+1) # Add a tag on the last commit with the name of the release
+
 #major release:
 git checkout -b release_X.(Y+1).0 # Create a branch on the last commit of main
 git rebase -i release_X.Y.Z # (optional) if you want to cherry pick some commits
 git tag X.(Y+1).0 # Add a tag to this branch
+
 #major revision
 git reset --hard (X+1).0.0` # Change main to major revion branch (with a force push)
 git push -f mind-inria/main` # force to update main (disable the rule Prevent Branch deletion)
