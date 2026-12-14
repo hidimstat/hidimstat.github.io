@@ -52,7 +52,7 @@ fetch and preprocess Haxby dataset
 We define a function that gathers and preprocesses the Haxby dataset for a given subject.
 Only the 'face' and 'house' conditions are kept for this example.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-83
+.. GENERATED FROM PYTHON SOURCE LINES 35-84
 
 .. code-block:: Python
 
@@ -62,6 +62,7 @@ Only the 'face' and 'house' conditions are kept for this example.
     from nilearn import datasets
     from nilearn.image import mean_img
     from nilearn.maskers import NiftiMasker
+    from nilearn.masking import compute_epi_mask
     from sklearn.utils import Bunch
 
 
@@ -89,7 +90,7 @@ Only the 'face' and 'house' conditions are kept for this example.
         y = np.asarray((conditions[condition_mask] == "face") * 2 - 1)
 
         # Loading mask
-        mask_img = haxby_dataset.mask
+        mask_img = compute_epi_mask(fmri_filename)
         masker = NiftiMasker(
             mask_img=mask_img,
             standardize="zscore_sample",
@@ -111,7 +112,7 @@ Only the 'face' and 'house' conditions are kept for this example.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-91
+.. GENERATED FROM PYTHON SOURCE LINES 85-92
 
 Gathering and preprocessing Haxby dataset for a given subject
 -------------------------------------------------------------
@@ -121,7 +122,7 @@ it outputs the preprocessed activation maps for the two conditions
 the session labels (in `groups`) and the mask (in `masker`).
 You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-106
+.. GENERATED FROM PYTHON SOURCE LINES 94-107
 
 .. code-block:: Python
 
@@ -149,21 +150,15 @@ You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.
     [_add_readme_to_default_data_locations] Added README.md to /home/runner/work/hidimstat/hidimstat/nilearn_data
     [get_dataset_dir] Dataset created in /home/runner/work/hidimstat/hidimstat/nilearn_data/haxby2001
     [fetch_single_file] Downloading data from https://www.nitrc.org/frs/download.php/7868/mask.nii.gz ...
-    [fetch_single_file]  ...done. (30 seconds, 0 min)
+    [fetch_single_file]  ...done. (8 seconds, 0 min)
 
     [fetch_single_file] Downloading data from http://data.pymvpa.org/datasets/haxby2001/MD5SUMS ...
     [fetch_single_file]  ...done. (0 seconds, 0 min)
 
     [fetch_single_file] Downloading data from http://data.pymvpa.org/datasets/haxby2001/subj2-2010.01.14.tar.gz ...
-    [_chunk_report_]     Downloaded 13082624 of 291168628 bytes (4.5%%,   21.9s remaining)
-    [_chunk_report_]     Downloaded 53305344 of 291168628 bytes (18.3%%,    9.1s remaining)
-    [_chunk_report_]     Downloaded 86007808 of 291168628 bytes (29.5%%,    7.3s remaining)
-    [_chunk_report_]     Downloaded 122691584 of 291168628 bytes (42.1%%,    5.6s remaining)
-    [_chunk_report_]     Downloaded 160333824 of 291168628 bytes (55.1%%,    4.2s remaining)
-    [_chunk_report_]     Downloaded 199827456 of 291168628 bytes (68.6%%,    2.8s remaining)
-    [_chunk_report_]     Downloaded 240320512 of 291168628 bytes (82.5%%,    1.5s remaining)
-    [_chunk_report_]     Downloaded 281296896 of 291168628 bytes (96.6%%,    0.3s remaining)
-    [fetch_single_file]  ...done. (9 seconds, 0 min)
+    [_chunk_report_]     Downloaded 93822976 of 291168628 bytes (32.2%%,    2.1s remaining)
+    [_chunk_report_]     Downloaded 217497600 of 291168628 bytes (74.7%%,    0.7s remaining)
+    [fetch_single_file]  ...done. (3 seconds, 0 min)
 
     [uncompress_file] Extracting data from /home/runner/work/hidimstat/hidimstat/nilearn_data/haxby2001/9cabe068089e791ef0c5fe930fc20e30/subj2-2010.01.14.tar.gz...
     [uncompress_file] .. done.
@@ -172,13 +167,13 @@ You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-110
+.. GENERATED FROM PYTHON SOURCE LINES 108-111
 
 Initializing FeatureAgglomeration object that performs the clustering
 ---------------------------------------------------------------------
 For fMRI data taking 500 clusters is generally a good default choice.
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-124
+.. GENERATED FROM PYTHON SOURCE LINES 111-125
 
 .. code-block:: Python
 
@@ -203,12 +198,12 @@ For fMRI data taking 500 clusters is generally a good default choice.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-127
+.. GENERATED FROM PYTHON SOURCE LINES 126-128
 
 Making the inference with several algorithms
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 127-143
+.. GENERATED FROM PYTHON SOURCE LINES 128-144
 
 .. code-block:: Python
 
@@ -235,18 +230,18 @@ Making the inference with several algorithms
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-147
+.. GENERATED FROM PYTHON SOURCE LINES 145-148
 
 Due to the very high dimensionality of the problem (close to 40,000 voxels) computing
 a p-value map with Desparsified Lasso would be very memory consuming and may also be
 inadequate since it does not take into account the spatial structure of the data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-152
+.. GENERATED FROM PYTHON SOURCE LINES 151-153
 
 Now, the clustered inference algorithm which combines parcellation
 and high-dimensional inference (c.f. References).
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-174
+.. GENERATED FROM PYTHON SOURCE LINES 153-175
 
 .. code-block:: Python
 
@@ -281,12 +276,12 @@ and high-dimensional inference (c.f. References).
  .. code-block:: none
 
 
-    array([ 1.5887353e-05,  1.5887353e-05,  1.5887353e-05, ...,
-           -7.7267066e-04, -7.7267066e-04, -7.7267066e-04], shape=(39912,))
+    array([-3.36269287e-04,  1.16060546e-05,  1.16060546e-05, ...,
+            2.69422967e-05,  6.35547946e-05,  6.35547946e-05], shape=(24083,))
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 175-182
+.. GENERATED FROM PYTHON SOURCE LINES 176-183
 
 Below, we run the ensemble clustered inference algorithm which adds a
 randomization step over the clustered inference algorithm (c.f. References).
@@ -296,7 +291,7 @@ then 5 statistical maps are produced and aggregated into one.
 However you might benefit from clustering randomization taking
 `n_bootstraps=25` or `n_bootstraps=100`, also we set `n_jobs=n_jobs`.
 
-.. GENERATED FROM PYTHON SOURCE LINES 182-195
+.. GENERATED FROM PYTHON SOURCE LINES 183-196
 
 .. code-block:: Python
 
@@ -321,15 +316,15 @@ However you might benefit from clustering randomization taking
 
  .. code-block:: none
 
-    Fitting ensemble inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting ensemble inferences:  10%|█         | 1/10 [00:00<00:00, 10.00it/s]    Fitting ensemble inferences:  60%|██████    | 6/10 [00:03<00:02,  1.51it/s]    Fitting ensemble inferences:  90%|█████████ | 9/10 [00:07<00:00,  1.12it/s]    Fitting ensemble inferences: 100%|██████████| 10/10 [00:07<00:00,  1.35it/s]
-    Fitting clustered inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting clustered inferences: 100%|██████████| 10/10 [00:00<00:00, 164.19it/s]
+    Fitting ensemble inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting ensemble inferences:  10%|█         | 1/10 [00:00<00:01,  7.08it/s]    Fitting ensemble inferences:  60%|██████    | 6/10 [00:04<00:02,  1.37it/s]    Fitting ensemble inferences:  90%|█████████ | 9/10 [00:08<00:01,  1.04s/it]    Fitting ensemble inferences: 100%|██████████| 10/10 [00:08<00:00,  1.16it/s]
+    Fitting clustered inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting clustered inferences: 100%|██████████| 10/10 [00:00<00:00, 186.64it/s]
 
-    array([ 3.47522029e-05,  3.47522029e-05,  3.47522029e-05, ...,
-           -4.25917850e-04, -4.25917850e-04, -4.25917850e-04], shape=(39912,))
+    array([-4.98093252e-04,  8.35815033e-06,  8.35815033e-06, ...,
+            2.88977474e-05,  1.27109735e-05,  1.27109735e-05], shape=(24083,))
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 196-204
+.. GENERATED FROM PYTHON SOURCE LINES 197-205
 
 Plotting the results
 --------------------
@@ -340,7 +335,7 @@ inverse survival function.
 
 First, we set theoretical FWER target at 10%.
 
-.. GENERATED FROM PYTHON SOURCE LINES 204-211
+.. GENERATED FROM PYTHON SOURCE LINES 205-212
 
 .. code-block:: Python
 
@@ -358,14 +353,14 @@ First, we set theoretical FWER target at 10%.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 212-216
+.. GENERATED FROM PYTHON SOURCE LINES 213-217
 
 Now, we can plot the thresholded z-score maps by translating the
 p-value maps estimated previously into z-score maps and using the
 suitable threshold. For a better readability, we make a small function
 called `plot_map` that wraps all these steps.
 
-.. GENERATED FROM PYTHON SOURCE LINES 216-269
+.. GENERATED FROM PYTHON SOURCE LINES 217-270
 
 .. code-block:: Python
 
@@ -453,7 +448,7 @@ called `plot_map` that wraps all these steps.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 270-284
+.. GENERATED FROM PYTHON SOURCE LINES 271-285
 
 Analysis of the results
 -----------------------
@@ -470,7 +465,7 @@ Finally, the solution provided by the ensemble clustered inference algorithm
 (EnCluDL) seems realistic as we recover the visual cortex and do not make
 spurious discoveries.
 
-.. GENERATED FROM PYTHON SOURCE LINES 287-290
+.. GENERATED FROM PYTHON SOURCE LINES 288-291
 
 References
 ----------
@@ -479,9 +474,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 18.012 seconds)
+   **Total running time of the script:** (1 minutes 0.009 seconds)
 
-**Estimated memory usage:**  2994 MB
+**Estimated memory usage:**  2837 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_fmri_data_example.py:

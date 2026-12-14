@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../_static/documentation_options.js?v=60200dea"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0.dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -501,6 +501,16 @@ document.write(`
                   
   <section id="version-0-5-0">
 <h1>Version 0.5.0<a class="headerlink" href="#version-0-5-0" title="Link to this heading">#</a></h1>
+<section id="highlights">
+<h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Breaking changes and deprecations</strong>: <code class="docutils literal notranslate"><span class="pre">features_groups</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">feature_groups</span></code>, <code class="docutils literal notranslate"><span class="pre">CluDL</span></code> and <code class="docutils literal notranslate"><span class="pre">EnCluDL</span></code> are removed, <code class="docutils literal notranslate"><span class="pre">nadeau_bengio_ttest</span></code> loses its axis argument, <code class="docutils literal notranslate"><span class="pre">ModelXKnockoffs</span></code> importance dimensions are swapped, and functional APIs such as <code class="docutils literal notranslate"><span class="pre">cfi_importance</span></code> are deprecated and will be removed in v0.6.</p></li>
+<li><p><strong>New methods and tools</strong>: added the <code class="docutils literal notranslate"><span class="pre">Holdout</span> <span class="pre">Randomization</span> <span class="pre">Test</span></code> (HRT) and a set of scikit-learn-compatible feature selectors (<code class="docutils literal notranslate"><span class="pre">SelectTopK</span></code>, <code class="docutils literal notranslate"><span class="pre">PValueSelect</span></code>, <code class="docutils literal notranslate"><span class="pre">FDRSelect</span></code>, <code class="docutils literal notranslate"><span class="pre">FWERSelect</span></code>).</p></li>
+<li><p><strong>Better scikit-learn compliance</strong>: parameter checks moved into <code class="docutils literal notranslate"><span class="pre">fit()</span></code> / <code class="docutils literal notranslate"><span class="pre">importance()</span></code>, estimator Tags were added, and the <code class="docutils literal notranslate"><span class="pre">method</span></code> / <code class="docutils literal notranslate"><span class="pre">loss</span></code> parameters are deprecated in favor of the sklearn-compatible <code class="docutils literal notranslate"><span class="pre">scoring</span></code>.</p></li>
+<li><p><strong>Visualization</strong>: <code class="docutils literal notranslate"><span class="pre">PDP</span></code> plots now show the marginal distribution of the data, share axes with the marginal plots, and handle pandas inputs correctly.</p></li>
+<li><p><strong>Documentation</strong>: the User Guide was substantially completed (statistical guarantees, LOCI, groups, visualization), new examples were added (feature importance overview, TabICL, PyTorch / Skorch), the landing page was reworked, and all docstrings were completed.</p></li>
+</ul>
+</section>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -614,6 +624,7 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes">Changes</a></li>
 </ul>
   </nav></div>

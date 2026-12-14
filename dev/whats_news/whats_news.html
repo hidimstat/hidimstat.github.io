@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../_static/documentation_options.js?v=60200dea"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0.dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -516,6 +516,16 @@ document.write(`
 </section>
 <section id="version-0-5-0">
 <span id="latest-version"></span><span id="v0-5-0"></span><h1>Version 0.5.0<a class="headerlink" href="#version-0-5-0" title="Link to this heading">#</a></h1>
+<section id="highlights">
+<h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Breaking changes and deprecations</strong>: <code class="docutils literal notranslate"><span class="pre">features_groups</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">feature_groups</span></code>, <code class="docutils literal notranslate"><span class="pre">CluDL</span></code> and <code class="docutils literal notranslate"><span class="pre">EnCluDL</span></code> are removed, <code class="docutils literal notranslate"><span class="pre">nadeau_bengio_ttest</span></code> loses its axis argument, <code class="docutils literal notranslate"><span class="pre">ModelXKnockoffs</span></code> importance dimensions are swapped, and functional APIs such as <code class="docutils literal notranslate"><span class="pre">cfi_importance</span></code> are deprecated and will be removed in v0.6.</p></li>
+<li><p><strong>New methods and tools</strong>: added the <code class="docutils literal notranslate"><span class="pre">Holdout</span> <span class="pre">Randomization</span> <span class="pre">Test</span></code> (HRT) and a set of scikit-learn-compatible feature selectors (<code class="docutils literal notranslate"><span class="pre">SelectTopK</span></code>, <code class="docutils literal notranslate"><span class="pre">PValueSelect</span></code>, <code class="docutils literal notranslate"><span class="pre">FDRSelect</span></code>, <code class="docutils literal notranslate"><span class="pre">FWERSelect</span></code>).</p></li>
+<li><p><strong>Better scikit-learn compliance</strong>: parameter checks moved into <code class="docutils literal notranslate"><span class="pre">fit()</span></code> / <code class="docutils literal notranslate"><span class="pre">importance()</span></code>, estimator Tags were added, and the <code class="docutils literal notranslate"><span class="pre">method</span></code> / <code class="docutils literal notranslate"><span class="pre">loss</span></code> parameters are deprecated in favor of the sklearn-compatible <code class="docutils literal notranslate"><span class="pre">scoring</span></code>.</p></li>
+<li><p><strong>Visualization</strong>: <code class="docutils literal notranslate"><span class="pre">PDP</span></code> plots now show the marginal distribution of the data, share axes with the marginal plots, and handle pandas inputs correctly.</p></li>
+<li><p><strong>Documentation</strong>: the User Guide was substantially completed (statistical guarantees, LOCI, groups, visualization), new examples were added (feature importance overview, TabICL, PyTorch / Skorch), the landing page was reworked, and all docstrings were completed.</p></li>
+</ul>
+</section>
 <section id="id1">
 <h2>Changes<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -584,16 +594,16 @@ document.write(`
 </section>
 <section id="version-0-4-0">
 <span id="v0-4-0"></span><h1>Version 0.4.0<a class="headerlink" href="#version-0-4-0" title="Link to this heading">#</a></h1>
-<section id="highlights">
-<h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h2>Highlights<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>New importance methods and visualizatino</strong>: Shapley Additive Global Importance (SAGE), Leave-One-Covariate-In (LOCI), and Accumulated Local Effects (ALE).</p></li>
 <li><p><strong>Many feature improvements</strong>: refined current implementations, better unification of API.</p></li>
 <li><p><strong>Documentation improvement</strong>: fixed missing docs, docstrings, faulty ones.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>Changes<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h2>Changes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> Update version in doc’s dropdown menu to 0.3.1 (stable) and clean changelog (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/637">#637</a> by <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-danger sd-bg-text-danger">Fix</span> Fix bug in the KO methods: <code class="docutils literal notranslate"><span class="pre">threshold_mesh</span></code> was computed but not assigned to the variable (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/643">#643</a> by <a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a> amd <a class="reference external" href="https://github.com/jpaillard">Joseph Paillard</a>).</p></li>
@@ -642,16 +652,16 @@ document.write(`
 </section>
 <section id="version-0-3-1">
 <span id="v0-3-1"></span><h1>Version 0.3.1<a class="headerlink" href="#version-0-3-1" title="Link to this heading">#</a></h1>
-<section id="id3">
-<h2>Highlights<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>Highlights<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Expanded user guide</strong> with new sections on Desparsified Lasso, Knockoffs, Permutation Feature Importance, D0CRT, and high-dimensional inference</p></li>
 <li><p><strong>Improved scikit-learn compatibility</strong> for some estimators (DesparsifiedLasso, ModelXKnockoff, PFI, BasePerturbation)</p></li>
 <li><p><strong>Updated dependencies</strong> following SPEC 0</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>Changes<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<h2>Changes<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-success sd-bg-text-success">Feature</span> — can now be initialized with unfitted estimators. When this the case, the estimator will first be fitted before variable importance is estimated. (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/571">#571</a>)</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Doc</span> — add Distilled Conditional Randomization Test (D0CRT) section in the user-guide (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/621">#621</a>)</p></li>
@@ -697,8 +707,8 @@ document.write(`
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Maint</span> — Update dependencies following SPEC 0 (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/527">#527</a>)</p></li>
 </ul>
 </section>
-<section id="id5">
-<h2>Contributors:<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h2>Contributors:<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference external" href="https://github.com/bthirion">Bertrand Thirion</a></p></li>
@@ -716,16 +726,16 @@ document.write(`
 <p class="admonition-title">Warning</p>
 <p>Major change in the API, that settles for using <code class="docutils literal notranslate"><span class="pre">.fit()</span></code>, <code class="docutils literal notranslate"><span class="pre">.importance()</span></code>, <code class="docutils literal notranslate"><span class="pre">.fdr_selection()</span></code> and <code class="docutils literal notranslate"><span class="pre">.fwer_selection()</span></code></p>
 </div>
-<section id="id6">
-<h2>Highlights<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h2>Highlights<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>New API</p></li>
 <li><p>New User Guide</p></li>
 <li><p>More examples</p></li>
 </ul>
 </section>
-<section id="id7">
-<h2>Changes<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h2>Changes<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> LOC0, CFI, CPI (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/372">#372</a>)</p></li>
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> Desparsified Lasso: (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/381">#381</a>)</p></li>
@@ -734,8 +744,8 @@ document.write(`
 <li><p><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">API</span> d0CRT (<a class="extlink-gh reference external" href="https://github.com/mind-inria/hidimstat/issues/220">#220</a>)</p></li>
 </ul>
 </section>
-<section id="id8">
-<h2>Contributors:<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h2>Contributors:<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference external" href="https://github.com/alexblnn">Alexandre Blain</a></p></li>
@@ -808,25 +818,26 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-5-0">Version 0.5.0</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changes</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-4-0">Version 0.4.0</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributors">Contributors:</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-3-1">Version 0.3.1</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changes</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Contributors:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Contributors:</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-3-0">Version 0.3.0</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Highlights</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changes</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Contributors:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Contributors:</a></li>
 </ul>
 </li>
 </ul>

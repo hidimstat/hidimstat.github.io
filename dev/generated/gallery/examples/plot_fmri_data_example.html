@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=1dd76d02"></script>
+    <script src="../../../_static/documentation_options.js?v=60200dea"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.15.3';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0.dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner = false;
         </script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -557,6 +557,7 @@ Only the ‘face’ and ‘house’ conditions are kept for this example.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.image</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_img</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.maskers</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="sklearn.base.TransformerMixin" class="sphx-glr-backref-module-sklearn-base sphx-glr-backref-type-py-class"><span class="n">NiftiMasker</span></a>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nilearn.masking</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_epi_mask</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils</span><span class="w"> </span><span class="kn">import</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.utils.Bunch.html#sklearn.utils.Bunch" title="sklearn.utils.Bunch" class="sphx-glr-backref-module-sklearn-utils sphx-glr-backref-type-py-class"><span class="n">Bunch</span></a>
 
 
@@ -584,7 +585,7 @@ Only the ‘face’ and ‘house’ conditions are kept for this example.</p>
     <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">y</span></a> <span class="o">=</span> <a href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">((</span><span class="n">conditions</span><span class="p">[</span><span class="n">condition_mask</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"face"</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># Loading mask</span>
-    <span class="n">mask_img</span> <span class="o">=</span> <span class="n">haxby_dataset</span><span class="o">.</span><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">mask</span></a>
+    <span class="n">mask_img</span> <span class="o">=</span> <span class="n">compute_epi_mask</span><span class="p">(</span><span class="n">fmri_filename</span><span class="p">)</span>
     <span class="n">masker</span> <span class="o">=</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="sklearn.base.TransformerMixin" class="sphx-glr-backref-module-sklearn-base sphx-glr-backref-type-py-class"><span class="n">NiftiMasker</span></a><span class="p">(</span>
         <span class="n">mask_img</span><span class="o">=</span><span class="n">mask_img</span><span class="p">,</span>
         <span class="n">standardize</span><span class="o">=</span><span class="s2">"zscore_sample"</span><span class="p">,</span>
@@ -623,29 +624,17 @@ You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.</p>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[_add_readme_to_default_data_locations] Added README.md to /home/runner/work/hidimstat/hidimstat/nilearn_data
 [get_dataset_dir] Dataset created in /home/runner/work/hidimstat/hidimstat/nilearn_data/haxby2001
 [fetch_single_file] Downloading data from https://www.nitrc.org/frs/download.php/7868/mask.nii.gz ...
-[fetch_single_file]  ...done. (30 seconds, 0 min)
+[fetch_single_file]  ...done. (8 seconds, 0 min)
 
 [fetch_single_file] Downloading data from http://data.pymvpa.org/datasets/haxby2001/MD5SUMS ...
 [fetch_single_file]  ...done. (0 seconds, 0 min)
 
 [fetch_single_file] Downloading data from http://data.pymvpa.org/datasets/haxby2001/subj2-2010.01.14.tar.gz ...
 [_chunk_report_]
-Downloaded 13082624 of 291168628 bytes (4.5%%,   21.9s remaining)
+Downloaded 93822976 of 291168628 bytes (32.2%%,    2.1s remaining)
 [_chunk_report_]
-Downloaded 53305344 of 291168628 bytes (18.3%%,    9.1s remaining)
-[_chunk_report_]
-Downloaded 86007808 of 291168628 bytes (29.5%%,    7.3s remaining)
-[_chunk_report_]
-Downloaded 122691584 of 291168628 bytes (42.1%%,    5.6s remaining)
-[_chunk_report_]
-Downloaded 160333824 of 291168628 bytes (55.1%%,    4.2s remaining)
-[_chunk_report_]
-Downloaded 199827456 of 291168628 bytes (68.6%%,    2.8s remaining)
-[_chunk_report_]
-Downloaded 240320512 of 291168628 bytes (82.5%%,    1.5s remaining)
-[_chunk_report_]
-Downloaded 281296896 of 291168628 bytes (96.6%%,    0.3s remaining)
-[fetch_single_file]  ...done. (9 seconds, 0 min)
+Downloaded 217497600 of 291168628 bytes (74.7%%,    0.7s remaining)
+[fetch_single_file]  ...done. (3 seconds, 0 min)
 
 [uncompress_file] Extracting data from /home/runner/work/hidimstat/hidimstat/nilearn_data/haxby2001/9cabe068089e791ef0c5fe930fc20e30/subj2-2010.01.14.tar.gz...
 [uncompress_file] .. done.
@@ -712,8 +701,8 @@ and high-dimensional inference (c.f. References).</p>
 <a href="../../api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.fit_importance" title="hidimstat.ClusterImportance.fit_importance" class="sphx-glr-backref-module-hidimstat sphx-glr-backref-type-py-method"><span class="n">cludl</span><span class="o">.</span><span class="n">fit_importance</span></a><span class="p">(</span><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">X</span></a><span class="p">,</span> <a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray" class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance"><span class="n">y</span></a><span class="p">)</span>
 </pre></div>
 </div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([ 1.5887353e-05,  1.5887353e-05,  1.5887353e-05, ...,
-       -7.7267066e-04, -7.7267066e-04, -7.7267066e-04], shape=(39912,))
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>array([-3.36269287e-04,  1.16060546e-05,  1.16060546e-05, ...,
+        2.69422967e-05,  6.35547946e-05,  6.35547946e-05], shape=(24083,))
 </pre></div>
 </div>
 <p>Below, we run the ensemble clustered inference algorithm which adds a
@@ -736,16 +725,16 @@ However you might benefit from clustering randomization taking
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitting ensemble inferences:   0%|          | 0/10 [00:00&lt;?, ?it/s]
-Fitting ensemble inferences:  10%|█         | 1/10 [00:00&lt;00:00, 10.00it/s]
-Fitting ensemble inferences:  60%|██████    | 6/10 [00:03&lt;00:02,  1.51it/s]
-Fitting ensemble inferences:  90%|█████████ | 9/10 [00:07&lt;00:00,  1.12it/s]
-Fitting ensemble inferences: 100%|██████████| 10/10 [00:07&lt;00:00,  1.35it/s]
+Fitting ensemble inferences:  10%|█         | 1/10 [00:00&lt;00:01,  7.08it/s]
+Fitting ensemble inferences:  60%|██████    | 6/10 [00:04&lt;00:02,  1.37it/s]
+Fitting ensemble inferences:  90%|█████████ | 9/10 [00:08&lt;00:01,  1.04s/it]
+Fitting ensemble inferences: 100%|██████████| 10/10 [00:08&lt;00:00,  1.16it/s]
 
 Fitting clustered inferences:   0%|          | 0/10 [00:00&lt;?, ?it/s]
-Fitting clustered inferences: 100%|██████████| 10/10 [00:00&lt;00:00, 164.19it/s]
+Fitting clustered inferences: 100%|██████████| 10/10 [00:00&lt;00:00, 186.64it/s]
 
-array([ 3.47522029e-05,  3.47522029e-05,  3.47522029e-05, ...,
-       -4.25917850e-04, -4.25917850e-04, -4.25917850e-04], shape=(39912,))
+array([-4.98093252e-04,  8.35815033e-06,  8.35815033e-06, ...,
+        2.88977474e-05,  1.27109735e-05,  1.27109735e-05], shape=(24083,))
 </pre></div>
 </div>
 </section>
@@ -851,8 +840,8 @@ spurious discoveries.</p>
 </aside>
 </aside>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 18.012 seconds)</p>
-<p><strong>Estimated memory usage:</strong>  2994 MB</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 0.009 seconds)</p>
+<p><strong>Estimated memory usage:</strong>  2837 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-fmri-data-example-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/b6c6a679d257e221e442c55b925ef0bf/plot_fmri_data_example.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_fmri_data_example.ipynb</span></code></a></p>
