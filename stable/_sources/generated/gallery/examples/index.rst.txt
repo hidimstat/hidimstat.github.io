@@ -40,23 +40,6 @@ Examples Gallery
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to measure feature importance using CFI [:footciteChamma_NeurIPS2023] on the wine dataset. The data are the results of chemical analyses of wines grown in the same region in Italy, derived from three different cultivars. Thirteen features are used to predict three types of wine, making this a 3-class classification problem. In this example, we show how to use CFI to identify which variables are most important for solving the classification task with a neural network classifier.">
-
-.. only:: html
-
-  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_cfi_thumb.png
-    :alt:
-
-  :doc:`/generated/gallery/examples/plot_cfi`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Conditional Feature Importance (CFI) on the wine dataset</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="In this notebook, we compare Partial Dependence Plots (PDP) and Accumulated Local Effects (ALE).">
 
 .. only:: html
@@ -69,6 +52,23 @@ Examples Gallery
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Model Interpretation: PDP vs ALE</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we demonstrate how to use a tabular foundation model such as TabICL [:footcitequ2025tabicl, :footcitequ2026tabiclv2] with a straightforward example on the California Housing regression dataset.">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_advanced_tabicl_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_advanced_tabicl`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tabular Foundation Model TabICL</div>
     </div>
 
 
@@ -108,6 +108,40 @@ Examples Gallery
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Here we show how to compute p-values with the Holdout Randomization Test (HRT) [:footcitetansey2022holdout]. We simulate a regression problem in which only 10 of the 100 features carry signal, fit a linear model, and test each feature with CFI by passing statistical_test=&quot;hrt&quot;. The resulting p-values are valid in finite samples and make no assumption on the model; we check this on the features that carry no signal.">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_holdout_randomization_test_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_holdout_randomization_test`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Feature selection with the Holdout Randomization Test</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to measure feature importance using CFI [:footciteChamma_NeurIPS2023] on the wine dataset. The data are the results of chemical analyses of wines grown in the same region in Italy, derived from three different cultivars. Thirteen features are used to predict three types of wine, making this a 3-class classification problem. In this example, we show how to use CFI to identify which variables are most important for solving the classification task with a neural network classifier.">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_cfi_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_cfi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conditional Feature Importance (CFI) on the wine dataset</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCO feature importance [:footciteWilliamson_General_2023] across different predictive models on the same regression dataset. LOCO is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCO feature importance they yield.">
 
 .. only:: html
@@ -125,7 +159,7 @@ Examples Gallery
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCI feature importance [:footciteWilliamson_General_2023] across different predictive models on the same regression dataset. LOCI is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCI feature importance they yield.">
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCI feature importance [:footciteewald_2024] across different predictive models on the same regression dataset. LOCI is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCI feature importance they yield.">
 
 .. only:: html
 
@@ -176,6 +210,23 @@ Examples Gallery
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to perform feature selection from one of Hidimstat&#x27;s selectors, through feature importance measures using CFI [:footciteChamma_NeurIPS2023] on the wine dataset. The data are the results of chemical analyses of wines grown in the same region in Italy, derived from three different cultivars. Thirteen features are used to predict three types of wine, making this a 3-class classification problem.">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_selector_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_selector`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Feature selection pipeline with Conditional Feature Importance (CFI) on the wine dataset</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example illustrates on XOR data that variables can be conditionally important even if they are not marginally important. The conditional importance is computed using the Conditional Feature Importance (CFI) class and the marginal importance is computed using univariate models.">
 
 .. only:: html
@@ -205,6 +256,23 @@ Examples Gallery
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Variable Selection Under Model Misspecification</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example walks through a complete feature importance analysis: selecting a predictive model, analyzing the correlation structure of the features, measuring the importance of each feature, selecting features with statistical guarantees, and visualizing the importance and the effects of the selected features.">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_overview_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_overview`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Overview of a feature importance analysis with hidimstat</div>
     </div>
 
 
@@ -329,6 +397,23 @@ Examples Gallery
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Using PyTorch with Hidimstat">
+
+.. only:: html
+
+  .. image:: /generated/gallery/examples/images/thumb/sphx_glr_plot_advanced_skorch_thumb.png
+    :alt:
+
+  :doc:`/generated/gallery/examples/plot_advanced_skorch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Using PyTorch with Hidimstat</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="In this example, we show on the Iris dataset how to measure variable importance for classification tasks. We use two different variable importance methods: Conditional Feature importance (CFI) and Permutation Feature Importance (PFI) with two different classifiers: Logistic Regression (LR) and Support Vector Classifier (SVC). We start by measuring the importance of individual variables and then show how to measure the importance of groups of variables.">
 
 .. only:: html
@@ -389,16 +474,20 @@ Examples Gallery
    :hidden:
 
    /generated/gallery/examples/plot_partial_dependency_plot
-   /generated/gallery/examples/plot_cfi
    /generated/gallery/examples/plot_comparison_pdp_ale
+   /generated/gallery/examples/plot_advanced_tabicl
    /generated/gallery/examples/plot_accumulated_local_effects
    /generated/gallery/examples/plot_msage
+   /generated/gallery/examples/plot_holdout_randomization_test
+   /generated/gallery/examples/plot_cfi
    /generated/gallery/examples/plot_loco
    /generated/gallery/examples/plot_loci
    /generated/gallery/examples/plot_dcrt_example
    /generated/gallery/examples/plot_diabetes_variable_importance_example
+   /generated/gallery/examples/plot_selector
    /generated/gallery/examples/plot_conditional_vs_marginal_xor_data
    /generated/gallery/examples/plot_model_agnostic_importance
+   /generated/gallery/examples/plot_overview
    /generated/gallery/examples/plot_knockoff_aggregation
    /generated/gallery/examples/plot_dcrt_logit
    /generated/gallery/examples/plot_digits
@@ -406,6 +495,7 @@ Examples Gallery
    /generated/gallery/examples/plot_meg_somato
    /generated/gallery/examples/plot_fmri_data_example
    /generated/gallery/examples/plot_knockoffs_wisconsin
+   /generated/gallery/examples/plot_advanced_skorch
    /generated/gallery/examples/plot_importance_classification_iris
    /generated/gallery/examples/plot_pitfalls_permutation_importance
    /generated/gallery/examples/plot_2D_simulation_example

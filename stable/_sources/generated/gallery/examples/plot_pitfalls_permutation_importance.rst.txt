@@ -380,7 +380,7 @@ longitude that fall outside of the borders of California and therefore are by
 definition not in the training data. This is not the case for the conditional
 permutation that generates perturbed but reasonable values of longitude.
 
-.. GENERATED FROM PYTHON SOURCE LINES 271-353
+.. GENERATED FROM PYTHON SOURCE LINES 271-352
 
 .. code-block:: Python
 
@@ -404,7 +404,6 @@ permutation that generates perturbed but reasonable values of longitude.
     X_test_sample = conditional_sampler.sample(
         X_test[:, :7], X_test[:, 7], n_samples=1, random_state=0
     ).ravel()
-    # sphinx_gallery_thumbnail_number = 4
     fig, ax = plt.subplots()
 
     sns.histplot(
@@ -487,9 +486,9 @@ the conditional distribution of the feature of interest.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 11.390 seconds)
+   **Total running time of the script:** (0 minutes 13.112 seconds)
 
-**Estimated memory usage:**  220 MB
+**Estimated memory usage:**  246 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_pitfalls_permutation_importance.py:

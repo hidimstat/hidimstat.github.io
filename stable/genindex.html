@@ -26,10 +26,11 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css?v=7f9a90b1" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -38,23 +39,23 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=0790524f97105ba85085"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=0790524f97105ba85085" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085" />
 
-    <script src="_static/documentation_options.js?v=bc8797b4"></script>
+    <script src="_static/documentation_options.js?v=1dd76d02"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=97f0b27d"></script>
+    <script src="_static/copybutton.js?v=eaa0aa5c"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.18.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -461,6 +462,7 @@
  | <a href="#E"><strong>E</strong></a>
  | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#K"><strong>K</strong></a>
  | <a href="#L"><strong>L</strong></a>
@@ -468,11 +470,11 @@
  | <a href="#N"><strong>N</strong></a>
  | <a href="#P"><strong>P</strong></a>
  | <a href="#Q"><strong>Q</strong></a>
- | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
  | <a href="#X"><strong>X</strong></a>
  | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
  
 </div>
 <h2 id="Symbols">Symbols</h2>
@@ -499,17 +501,23 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.__init__">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.__init__">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.__init__">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.__init__">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.__init__">(hidimstat.DesparsifiedLasso method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.__init__">(hidimstat.EnCluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.__init__">(hidimstat.EnsembleImportance method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.__init__">(hidimstat.feature_selection.FDRSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.__init__">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.__init__">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/base/hidimstat.feature_selection.selector.SelectorMixin.html#hidimstat.feature_selection.selector.SelectorMixin.__init__">(hidimstat.feature_selection.selector.SelectorMixin method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.__init__">(hidimstat.feature_selection.SelectTopK method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI.__init__">(hidimstat.LOCI method)</a>
 </li>
@@ -575,11 +583,7 @@
       <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV">CFICV (class in hidimstat)</a>
 </li>
       <li><a href="glossary_and_notations.html#term-CluDL"><strong>CluDL</strong></a>
-
-      <ul>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL">(class in hidimstat)</a>
 </li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-Clustered-Desparsified-Lasso"><strong>Clustered Desparsified Lasso</strong></a>
@@ -621,11 +625,7 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-EnCluDL"><strong>EnCluDL</strong></a>
-
-      <ul>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL">(class in hidimstat)</a>
 </li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-Ensemble-Clustered-Desparsified-Lasso"><strong>Ensemble Clustered Desparsified Lasso</strong></a>
@@ -644,6 +644,8 @@
 </li>
       <li><a href="glossary_and_notations.html#term-FDP"><strong>FDP</strong></a>
 </li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.fdp_power.html#hidimstat.statistical_tools.fdp_power">fdp_power() (in module hidimstat.statistical_tools)</a>
+</li>
       <li><a href="glossary_and_notations.html#term-FDR"><strong>FDR</strong></a>
 </li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.fdr_selection">fdr_selection() (hidimstat.base_perturbation.BasePerturbation method)</a>
@@ -657,15 +659,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.fdr_selection">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.fdr_selection">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.fdr_selection">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.fdr_selection">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.fdr_selection">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.fdr_selection">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.fdr_selection">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -686,10 +684,18 @@
         <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.fdr_selection">(hidimstat.SAGE method)</a>
 </li>
       </ul></li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.fdr_threshold.html#hidimstat.statistical_tools.fdr_threshold">fdr_threshold() (in module hidimstat.statistical_tools)</a>
+</li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect">FDRSelect (class in hidimstat.feature_selection)</a>
+</li>
+      <li><a href="generated/api/class/hidimstat.samplers.ConditionalSampler.html#hidimstat.samplers.ConditionalSampler.feature_predictability">feature_predictability() (hidimstat.samplers.ConditionalSampler method)</a>
+</li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.fit">fit() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
       <ul>
         <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbationCV.html#hidimstat.base_perturbation.BasePerturbationCV.fit">(hidimstat.base_perturbation.BasePerturbationCV method)</a>
+</li>
+        <li><a href="generated/api/base/hidimstat.base_variable_importance.BaseVariableImportance.html#hidimstat.base_variable_importance.BaseVariableImportance.fit">(hidimstat.base_variable_importance.BaseVariableImportance method)</a>
 </li>
         <li><a href="generated/api/base/hidimstat.base_variable_importance.GroupVariableImportanceMixin.html#hidimstat.base_variable_importance.GroupVariableImportanceMixin.fit">(hidimstat.base_variable_importance.GroupVariableImportanceMixin method)</a>
 </li>
@@ -697,15 +703,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.fit">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.fit">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.fit">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.fit">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.fit">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.fit">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.fit">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -737,19 +739,17 @@
       <ul>
         <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbationCV.html#hidimstat.base_perturbation.BasePerturbationCV.fit_importance">(hidimstat.base_perturbation.BasePerturbationCV method)</a>
 </li>
+        <li><a href="generated/api/base/hidimstat.base_variable_importance.BaseVariableImportance.html#hidimstat.base_variable_importance.BaseVariableImportance.fit_importance">(hidimstat.base_variable_importance.BaseVariableImportance method)</a>
+</li>
         <li><a href="generated/api/class/hidimstat.CFI.html#hidimstat.CFI.fit_importance">(hidimstat.CFI method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.fit_importance">(hidimstat.CFICV method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.fit_importance">(hidimstat.CluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.fit_importance">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.fit_importance">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.fit_importance">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.fit_importance">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.fit_importance">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -767,6 +767,20 @@
 </li>
         <li><a href="generated/api/class/hidimstat.PFICV.html#hidimstat.PFICV.fit_importance">(hidimstat.PFICV method)</a>
 </li>
+        <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.fit_importance">(hidimstat.SAGE method)</a>
+</li>
+      </ul></li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.fit_transform">fit_transform() (hidimstat.feature_selection.FDRSelect method)</a>
+
+      <ul>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.fit_transform">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.fit_transform">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/base/hidimstat.feature_selection.selector.SelectorMixin.html#hidimstat.feature_selection.selector.SelectorMixin.fit_transform">(hidimstat.feature_selection.selector.SelectorMixin method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.fit_transform">(hidimstat.feature_selection.SelectTopK method)</a>
+</li>
       </ul></li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.fwer_selection">fwer_selection() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
@@ -779,15 +793,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.fwer_selection">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.fwer_selection">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.fwer_selection">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.fwer_selection">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.fwer_selection">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.fwer_selection">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.fwer_selection">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -808,6 +818,8 @@
         <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.fwer_selection">(hidimstat.SAGE method)</a>
 </li>
       </ul></li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect">FWERSelect (class in hidimstat.feature_selection)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -827,17 +839,21 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.get_metadata_routing">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.get_metadata_routing">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.get_metadata_routing">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.get_metadata_routing">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.get_metadata_routing">(hidimstat.DesparsifiedLasso method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.get_metadata_routing">(hidimstat.EnCluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.get_metadata_routing">(hidimstat.EnsembleImportance method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.get_metadata_routing">(hidimstat.feature_selection.FDRSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.get_metadata_routing">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.get_metadata_routing">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.get_metadata_routing">(hidimstat.feature_selection.SelectTopK method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI.get_metadata_routing">(hidimstat.LOCI method)</a>
 </li>
@@ -871,17 +887,21 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.get_params">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.get_params">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.get_params">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.get_params">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.get_params">(hidimstat.DesparsifiedLasso method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.get_params">(hidimstat.EnCluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.get_params">(hidimstat.EnsembleImportance method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.get_params">(hidimstat.feature_selection.FDRSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.get_params">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.get_params">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.get_params">(hidimstat.feature_selection.SelectTopK method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI.get_params">(hidimstat.LOCI method)</a>
 </li>
@@ -907,6 +927,14 @@
   </ul></td>
 </tr></table>
 
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.holdout_randomization_test.html#hidimstat.statistical_tools.holdout_randomization_test">holdout_randomization_test() (in module hidimstat.statistical_tools)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -915,19 +943,17 @@
       <ul>
         <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbationCV.html#hidimstat.base_perturbation.BasePerturbationCV.importance">(hidimstat.base_perturbation.BasePerturbationCV method)</a>
 </li>
+        <li><a href="generated/api/base/hidimstat.base_variable_importance.BaseVariableImportance.html#hidimstat.base_variable_importance.BaseVariableImportance.importance">(hidimstat.base_variable_importance.BaseVariableImportance method)</a>
+</li>
         <li><a href="generated/api/class/hidimstat.CFI.html#hidimstat.CFI.importance">(hidimstat.CFI method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.importance">(hidimstat.CFICV method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.importance">(hidimstat.CluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.importance">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.importance">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.importance">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.importance">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.importance">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -945,7 +971,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.PFICV.html#hidimstat.PFICV.importance">(hidimstat.PFICV method)</a>
 </li>
+        <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.importance">(hidimstat.SAGE method)</a>
+</li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.importance_selection">importance_selection() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
       <ul>
@@ -957,15 +987,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.importance_selection">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.importance_selection">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.importance_selection">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.importance_selection">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.importance_selection">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.importance_selection">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.importance_selection">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -986,8 +1012,6 @@
         <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.importance_selection">(hidimstat.SAGE method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-index"><strong>index</strong></a>
 </li>
   </ul></td>
@@ -1054,7 +1078,7 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="generated/api/helper_functions/hidimstat.statistical_tools.nadeau_bengio_ttest.html#hidimstat.statistical_tools.nadeau_bengio_ttest">nadeau_bengio_ttest() (in module hidimstat.statistical_tools)</a>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.nadeau_bengio_ttest.html#hidimstat.statistical_tools.nadeau_bengio_ttest">nadeau_bengio_ttest() (in module hidimstat.statistical_tools)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1082,6 +1106,8 @@
         <li><a href="generated/api/class/hidimstat.visualization.PDP.html#hidimstat.visualization.PDP.plot">(hidimstat.visualization.PDP method)</a>
 </li>
       </ul></li>
+      <li><a href="generated/api/class/hidimstat.CFI.html#hidimstat.CFI.plot_feature_predictability">plot_feature_predictability() (hidimstat.CFI method)</a>
+</li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.plot_importance">plot_importance() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
       <ul>
@@ -1093,15 +1119,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.plot_importance">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.plot_importance">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.plot_importance">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.plot_importance">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.plot_importance">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.plot_importance">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.plot_importance">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -1124,6 +1146,14 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.pval_corr_from_pval.html#hidimstat.statistical_tools.pval_corr_from_pval">pval_corr_from_pval() (in module hidimstat.statistical_tools)</a>
+</li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.pval_from_cb.html#hidimstat.statistical_tools.pval_from_cb">pval_from_cb() (in module hidimstat.statistical_tools)</a>
+</li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.pval_from_scale.html#hidimstat.statistical_tools.pval_from_scale">pval_from_scale() (in module hidimstat.statistical_tools)</a>
+</li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.pval_from_two_sided_pval_and_sign.html#hidimstat.statistical_tools.pval_from_two_sided_pval_and_sign">pval_from_two_sided_pval_and_sign() (in module hidimstat.statistical_tools)</a>
+</li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.pvalue_selection">pvalue_selection() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
       <ul>
@@ -1135,15 +1165,11 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.pvalue_selection">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.pvalue_selection">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.pvalue_selection">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.pvalue_selection">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.pvalue_selection">(hidimstat.DesparsifiedLasso method)</a>
-</li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.pvalue_selection">(hidimstat.EnCluDL method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.pvalue_selection">(hidimstat.EnsembleImportance method)</a>
 </li>
@@ -1164,21 +1190,15 @@
         <li><a href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE.pvalue_selection">(hidimstat.SAGE method)</a>
 </li>
       </ul></li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect">PValueSelect (class in hidimstat.feature_selection)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="Q">Q</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="generated/api/helper_functions/hidimstat.statistical_tools.aggregation.quantile_aggregation.html#hidimstat.statistical_tools.aggregation.quantile_aggregation">quantile_aggregation() (in module hidimstat.statistical_tools.aggregation)</a>
-</li>
-  </ul></td>
-</tr></table>
-
-<h2 id="R">R</h2>
-<table style="width: 100%" class="indextable genindextable"><tr>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="generated/api/helper_functions/hidimstat.desparsified_lasso.reid.html#hidimstat.desparsified_lasso.reid">reid() (in module hidimstat.desparsified_lasso)</a>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.quantile_aggregation.html#hidimstat.statistical_tools.quantile_aggregation">quantile_aggregation() (in module hidimstat.statistical_tools)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1194,6 +1214,22 @@
         <li><a href="generated/api/class/hidimstat.samplers.GaussianKnockoffs.html#hidimstat.samplers.GaussianKnockoffs.sample">(hidimstat.samplers.GaussianKnockoffs method)</a>
 </li>
       </ul></li>
+      <li><a href="generated/api/base/hidimstat.feature_selection.selector.SelectorMixin.html#hidimstat.feature_selection.selector.SelectorMixin">SelectorMixin (class in hidimstat.feature_selection.selector)</a>
+</li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK">SelectTopK (class in hidimstat.feature_selection)</a>
+</li>
+      <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.set_output">set_output() (hidimstat.feature_selection.FDRSelect method)</a>
+
+      <ul>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.set_output">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.set_output">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/base/hidimstat.feature_selection.selector.SelectorMixin.html#hidimstat.feature_selection.selector.SelectorMixin.set_output">(hidimstat.feature_selection.selector.SelectorMixin method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.set_output">(hidimstat.feature_selection.SelectTopK method)</a>
+</li>
+      </ul></li>
       <li><a href="generated/api/base/hidimstat.base_perturbation.BasePerturbation.html#hidimstat.base_perturbation.BasePerturbation.set_params">set_params() (hidimstat.base_perturbation.BasePerturbation method)</a>
 
       <ul>
@@ -1205,17 +1241,21 @@
 </li>
         <li><a href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV.set_params">(hidimstat.CFICV method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.CluDL.html#hidimstat.CluDL.set_params">(hidimstat.CluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.ClusterImportance.html#hidimstat.ClusterImportance.set_params">(hidimstat.ClusterImportance method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT.set_params">(hidimstat.D0CRT method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.DesparsifiedLasso.html#hidimstat.DesparsifiedLasso.set_params">(hidimstat.DesparsifiedLasso method)</a>
 </li>
-        <li><a href="generated/api/class/hidimstat.EnCluDL.html#hidimstat.EnCluDL.set_params">(hidimstat.EnCluDL method)</a>
-</li>
         <li><a href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance.set_params">(hidimstat.EnsembleImportance method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FDRSelect.html#hidimstat.feature_selection.FDRSelect.set_params">(hidimstat.feature_selection.FDRSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.FWERSelect.html#hidimstat.feature_selection.FWERSelect.set_params">(hidimstat.feature_selection.FWERSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.PValueSelect.html#hidimstat.feature_selection.PValueSelect.set_params">(hidimstat.feature_selection.PValueSelect method)</a>
+</li>
+        <li><a href="generated/api/class/hidimstat.feature_selection.SelectTopK.html#hidimstat.feature_selection.SelectTopK.set_params">(hidimstat.feature_selection.SelectTopK method)</a>
 </li>
         <li><a href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI.set_params">(hidimstat.LOCI method)</a>
 </li>
@@ -1244,6 +1284,14 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-target"><strong>target</strong></a>
 </li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_cb.html#hidimstat.statistical_tools.two_sided_pval_from_cb">two_sided_pval_from_cb() (in module hidimstat.statistical_tools)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_pval.html#hidimstat.statistical_tools.two_sided_pval_from_pval">two_sided_pval_from_pval() (in module hidimstat.statistical_tools)</a>
+</li>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_zscore.html#hidimstat.statistical_tools.two_sided_pval_from_zscore">two_sided_pval_from_zscore() (in module hidimstat.statistical_tools)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -1269,6 +1317,18 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="glossary_and_notations.html#term-Y-y"><strong>Y, y</strong></a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.zscore_from_cb.html#hidimstat.statistical_tools.zscore_from_cb">zscore_from_cb() (in module hidimstat.statistical_tools)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="generated/api/statistical_tests/hidimstat.statistical_tools.zscore_from_pval.html#hidimstat.statistical_tools.zscore_from_pval">zscore_from_pval() (in module hidimstat.statistical_tools)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1302,8 +1362,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=0790524f97105ba85085"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1337,7 +1397,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.18.0.
 </p></div>
       
     </div>

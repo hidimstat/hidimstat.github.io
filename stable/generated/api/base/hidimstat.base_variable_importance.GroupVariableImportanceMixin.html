@@ -27,10 +27,11 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css?v=7f9a90b1" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
@@ -39,30 +40,30 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=0790524f97105ba85085"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085" />
 
-    <script src="../../../_static/documentation_options.js?v=bc8797b4"></script>
+    <script src="../../../_static/documentation_options.js?v=1dd76d02"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../../_static/copybutton.js?v=97f0b27d"></script>
+    <script src="../../../_static/copybutton.js?v=eaa0aa5c"></script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'generated/api/base/hidimstat.base_variable_importance.GroupVariableImportanceMixin';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.18.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/mind-inria/hidimstat/refs/heads/main/docs/tools/version.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.4.0.dev';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="LOCI" href="../class/hidimstat.LOCI.html" />
+    <link rel="next" title="SelectorMixin" href="hidimstat.feature_selection.selector.SelectorMixin.html" />
     <link rel="prev" title="BasePerturbationCV" href="hidimstat.base_perturbation.BasePerturbationCV.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -426,8 +427,7 @@
   </div>
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
-  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
     <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
   </svg>
   <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
@@ -443,6 +443,7 @@
 <li class="toctree-l1"><a class="reference internal" href="hidimstat.base_perturbation.BasePerturbation.html">BasePerturbation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hidimstat.base_perturbation.BasePerturbationCV.html">BasePerturbationCV</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">GroupVariableImportanceMixin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hidimstat.feature_selection.selector.SelectorMixin.html">SelectorMixin</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.LOCI.html">LOCI</a></li>
@@ -451,9 +452,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.LOCOCV.html">LOCOCV</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.CFI.html">CFI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.CFICV.html">CFICV</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.CluDL.html">CluDL</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.ClusterImportance.html">ClusterImportance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.EnCluDL.html">EnCluDL</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.EnsembleImportance.html">EnsembleImportance</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.PFI.html">PFI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.PFICV.html">PFICV</a></li>
@@ -461,6 +460,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.D0CRT.html">D0CRT</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.ModelXKnockoff.html">ModelXKnockoff</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.DesparsifiedLasso.html">DesparsifiedLasso</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.feature_selection.FDRSelect.html">FDRSelect</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.feature_selection.FWERSelect.html">FWERSelect</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.feature_selection.PValueSelect.html">PValueSelect</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.feature_selection.SelectTopK.html">SelectTopK</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.cfi_importance.html">cfi_importance</a></li>
@@ -480,9 +485,21 @@
 <li class="toctree-l1"><a class="reference internal" href="../class/hidimstat.samplers.GaussianKnockoffs.html">GaussianKnockoffs</a></li>
 </ul>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../helper_functions/hidimstat.statistical_tools.aggregation.quantile_aggregation.html">quantile_aggregation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../helper_functions/hidimstat.desparsified_lasso.reid.html">reid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../helper_functions/hidimstat.statistical_tools.nadeau_bengio_ttest.html">nadeau_bengio_ttest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.nadeau_bengio_ttest.html">nadeau_bengio_ttest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.fdp_power.html">fdp_power</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.fdr_threshold.html">fdr_threshold</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.holdout_randomization_test.html">holdout_randomization_test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.nadeau_bengio_ttest.html">nadeau_bengio_ttest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.pval_corr_from_pval.html">pval_corr_from_pval</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.pval_from_cb.html">pval_from_cb</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.pval_from_scale.html">pval_from_scale</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.pval_from_two_sided_pval_and_sign.html">pval_from_two_sided_pval_and_sign</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.quantile_aggregation.html">quantile_aggregation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_cb.html">two_sided_pval_from_cb</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_pval.html">two_sided_pval_from_pval</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.two_sided_pval_from_zscore.html">two_sided_pval_from_zscore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.zscore_from_cb.html">zscore_from_cb</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistical_tests/hidimstat.statistical_tools.zscore_from_pval.html">zscore_from_pval</a></li>
 </ul>
 </div>
 </nav></div>
@@ -547,24 +564,22 @@
 <h1>GroupVariableImportanceMixin<a class="headerlink" href="#groupvariableimportancemixin" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="hidimstat.base_variable_importance.GroupVariableImportanceMixin">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hidimstat.base_variable_importance.</span></span><span class="sig-name descname"><span class="pre">GroupVariableImportanceMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L488-L651"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/functions.html#object" title="(in Python v3.14)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hidimstat.base_variable_importance.</span></span><span class="sig-name descname"><span class="pre">GroupVariableImportanceMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L474-L632"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Mixin class for adding group functionality to variable importance methods.
 This class provides functionality for handling grouped features in variable
 importance calculations, enabling group-wise selection and importance evaluation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>features_groups: dict or None, default=None</strong></dt><dd><p>Dictionary mapping group names to lists of feature column names/indices.
+<dt><strong>feature_groups: dict or None, default=None</strong></dt><dd><p>Dictionary mapping group names to lists of feature column names/indices.
 If None, each feature is treated as its own group.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Attributes<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><strong>n_features_groups_</strong><span class="classifier">int</span></dt><dd><p>Number of feature groups.</p>
-</dd>
-<dt><strong>_features_groups_ids</strong><span class="classifier">array-like</span></dt><dd><p>List of feature indices for each group.</p>
+<dt><strong>n_feature_groups_</strong><span class="classifier">int</span></dt><dd><p>Number of feature groups.</p>
 </dd>
 </dl>
 </dd>
@@ -575,23 +590,17 @@ If None, each feature is treated as its own group.</p>
 <tr class="row-odd"><td><p><strong>fit(X, y=None)</strong></p></td>
 <td><p>Identifies feature groups and validates input data structure.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>_check_fit()</strong></p></td>
-<td><p>Verifies if the instance has been fitted.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>_check_compatibility(X)</strong></p></td>
-<td><p>Validates compatibility between input data and fitted groups.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="hidimstat.base_variable_importance.GroupVariableImportanceMixin.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">features_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L517-L519"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin.__init__" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L497-L498"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin.__init__" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="hidimstat.base_variable_importance.GroupVariableImportanceMixin.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L521-L571"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin.fit" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/hidimstat/base_variable_importance.py#L509-L558"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.base_variable_importance.GroupVariableImportanceMixin.fit" title="Link to this definition">#</a></dt>
 <dd><p>Base fit method for perturbation-based methods. Identifies the groups.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -615,16 +624,22 @@ If None, each feature is treated as its own group.</p>
 
 <section id="examples-using-hidimstat-base-variable-importance-groupvariableimportancemixin">
 <h2>Examples using <code class="docutils literal notranslate"><span class="pre">hidimstat.base_variable_importance.GroupVariableImportanceMixin</span></code><a class="headerlink" href="#examples-using-hidimstat-base-variable-importance-groupvariableimportancemixin" title="Link to this heading">#</a></h2>
-<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to measure feature importance using CFI [:footciteChamma_NeurIPS2023] on the wine dataset. The data are the results of chemical analyses of wines grown in the same region in Italy, derived from three different cultivars. Thirteen features are used to predict three types of wine, making this a 3-class classification problem. In this example, we show how to use CFI to identify which variables are most important for solving the classification task with a neural network classifier."><img alt="" src="../../../_images/sphx_glr_plot_cfi_thumb.png" />
-<p><a class="reference internal" href="../../gallery/examples/plot_cfi.html"><span class="doc">Conditional Feature Importance (CFI) on the wine dataset</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Conditional Feature Importance (CFI) on the wine dataset</div>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In this example, we demonstrate how to use a tabular foundation model such as TabICL [:footcitequ2025tabicl, :footcitequ2026tabiclv2] with a straightforward example on the California Housing regression dataset."><img alt="" src="../../../_images/sphx_glr_plot_advanced_tabicl_thumb.png" />
+<p><a class="reference internal" href="../../gallery/examples/plot_advanced_tabicl.html"><span class="doc">Tabular Foundation Model TabICL</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Tabular Foundation Model TabICL</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we demonstrate how to measure feature importance using SAGE :footciteCovert2020 on the diabetes dataset. Read more in the User Guide &lt;shapley_additive_global_explanation&gt;. For this example, we use the marginal version of SAGE, which limits the computational cost. To further reduce the computational cost, Shapley values are estimated using a Monte Carlo approximation. Only a subset of all possible feature coalitions is sampled. This is controlled by the n_subsets parameter. Finally, the expectation over the marginal distribution is also approximated using n_permutations."><img alt="" src="../../../_images/sphx_glr_plot_msage_thumb.png" />
 <p><a class="reference internal" href="../../gallery/examples/plot_msage.html"><span class="doc">Shapley Additive Global Importance (SAGE) example</span></a></p>
   <div class="sphx-glr-thumbnail-title">Shapley Additive Global Importance (SAGE) example</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Here we show how to compute p-values with the Holdout Randomization Test (HRT) [:footcitetansey2022holdout]. We simulate a regression problem in which only 10 of the 100 features carry signal, fit a linear model, and test each feature with CFI by passing statistical_test=&quot;hrt&quot;. The resulting p-values are valid in finite samples and make no assumption on the model; we check this on the features that carry no signal."><img alt="" src="../../../_images/sphx_glr_plot_holdout_randomization_test_thumb.png" />
+<p><a class="reference internal" href="../../gallery/examples/plot_holdout_randomization_test.html"><span class="doc">Feature selection with the Holdout Randomization Test</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Feature selection with the Holdout Randomization Test</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to measure feature importance using CFI [:footciteChamma_NeurIPS2023] on the wine dataset. The data are the results of chemical analyses of wines grown in the same region in Italy, derived from three different cultivars. Thirteen features are used to predict three types of wine, making this a 3-class classification problem. In this example, we show how to use CFI to identify which variables are most important for solving the classification task with a neural network classifier."><img alt="" src="../../../_images/sphx_glr_plot_cfi_thumb.png" />
+<p><a class="reference internal" href="../../gallery/examples/plot_cfi.html"><span class="doc">Conditional Feature Importance (CFI) on the wine dataset</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Conditional Feature Importance (CFI) on the wine dataset</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCO feature importance [:footciteWilliamson_General_2023] across different predictive models on the same regression dataset. LOCO is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCO feature importance they yield."><img alt="" src="../../../_images/sphx_glr_plot_loco_thumb.png" />
 <p><a class="reference internal" href="../../gallery/examples/plot_loco.html"><span class="doc">Leave-One-Covariate-Out (LOCO) feature importance with different regression models</span></a></p>
   <div class="sphx-glr-thumbnail-title">Leave-One-Covariate-Out (LOCO) feature importance with different regression models</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCI feature importance [:footciteWilliamson_General_2023] across different predictive models on the same regression dataset. LOCI is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCI feature importance they yield."><img alt="" src="../../../_images/sphx_glr_plot_loci_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compare LOCI feature importance [:footciteewald_2024] across different predictive models on the same regression dataset. LOCI is model-agnostic and can be applied to any predictive model. Here, we use a linear model, a random forest, a neural network, and a support vector machine. We compare the models based on their predictive performance (R2 score) and the LOCI feature importance they yield."><img alt="" src="../../../_images/sphx_glr_plot_loci_thumb.png" />
 <p><a class="reference internal" href="../../gallery/examples/plot_loci.html"><span class="doc">Leave-One-Covariate-In (LOCI) feature importance with different regression models</span></a></p>
   <div class="sphx-glr-thumbnail-title">Leave-One-Covariate-In (LOCI) feature importance with different regression models</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example illustrates on XOR data that variables can be conditionally important even if they are not marginally important. The conditional importance is computed using the Conditional Feature Importance (CFI) class and the marginal importance is computed using univariate models."><img alt="" src="../../../_images/sphx_glr_plot_conditional_vs_marginal_xor_data_thumb.png" />
@@ -633,6 +648,9 @@ If None, each feature is treated as its own group.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we illustrate the limitations of variable selection methods based on linear models using the circles dataset. We first use the distilled conditional randomization test (d0CRT), which is based on linear models :footciteliu2022fast and then demonstrate how model-agnostic methods, such as Leave-One-Covariate-Out (LOCO), can identify important variables even when classes are not linearly separable."><img alt="" src="../../../_images/sphx_glr_plot_model_agnostic_importance_thumb.png" />
 <p><a class="reference internal" href="../../gallery/examples/plot_model_agnostic_importance.html"><span class="doc">Variable Selection Under Model Misspecification</span></a></p>
   <div class="sphx-glr-thumbnail-title">Variable Selection Under Model Misspecification</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Using PyTorch with Hidimstat"><img alt="" src="../../../_images/sphx_glr_plot_advanced_skorch_thumb.png" />
+<p><a class="reference internal" href="../../gallery/examples/plot_advanced_skorch.html"><span class="doc">Using PyTorch with Hidimstat</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Using PyTorch with Hidimstat</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we show on the Iris dataset how to measure variable importance for classification tasks. We use two different variable importance methods: Conditional Feature importance (CFI) and Permutation Feature Importance (PFI) with two different classifiers: Logistic Regression (LR) and Support Vector Classifier (SVC). We start by measuring the importance of individual variables and then show how to measure the importance of groups of variables."><img alt="" src="../../../_images/sphx_glr_plot_importance_classification_iris_thumb.png" />
 <p><a class="reference internal" href="../../gallery/examples/plot_importance_classification_iris.html"><span class="doc">Measuring Individual and Group Variable Importance for Classification</span></a></p>
   <div class="sphx-glr-thumbnail-title">Measuring Individual and Group Variable Importance for Classification</div>
@@ -662,11 +680,11 @@ If None, each feature is treated as its own group.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../class/hidimstat.LOCI.html"
+       href="hidimstat.feature_selection.selector.SelectorMixin.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">LOCI</p>
+        <p class="prev-next-title">SelectorMixin</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -720,8 +738,8 @@ If None, each feature is treated as its own group.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -755,7 +773,7 @@ If None, each feature is treated as its own group.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.18.0.
 </p></div>
       
     </div>

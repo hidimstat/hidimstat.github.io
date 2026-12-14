@@ -263,7 +263,7 @@ We visualize the correlation matrix of the features and the distribution of R2 s
 
  .. code-block:: none
 
-    /home/circleci/project/examples/plot_dl_diabetes_confidence.py:92: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+    /Users/mhulcell/GIT/hidimstat/examples/plot_dl_diabetes_confidence.py:92: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
       ax[1].set_xticklabels(["Lasso", "Linear\nRegression"])
 
 
@@ -312,6 +312,15 @@ estimates and 95% confidence intervals.
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /Users/mhulcell/GIT/hidimstat/examples/plot_dl_diabetes_confidence.py:116: UserWarning: X won't be used.
+      dl.fit_importance(X, y)
+    /Users/mhulcell/GIT/hidimstat/examples/plot_dl_diabetes_confidence.py:116: UserWarning: y won't be used.
+      dl.fit_importance(X, y)
+
 
 
 
@@ -327,14 +336,13 @@ standard Lasso might otherwise select. For the non-spurious features, while the
 Lasso coefficients are shrunk towards zero, the Desparsified Lasso provides a
 correction, often resulting in larger absolute coefficient estimates.
 
-.. GENERATED FROM PYTHON SOURCE LINES 142-213
+.. GENERATED FROM PYTHON SOURCE LINES 142-212
 
 .. code-block:: Python
 
 
     from matplotlib.lines import Line2D
 
-    # sphinx_gallery_thumbnail_number = 2
 
     _, ax = plt.subplots(figsize=(6, 4))
 
@@ -415,10 +423,10 @@ correction, often resulting in larger absolute coefficient estimates.
 
  .. code-block:: none
 
-    /home/circleci/project/examples/plot_dl_diabetes_confidence.py:160: UserWarning: 
+    /Users/mhulcell/GIT/hidimstat/examples/plot_dl_diabetes_confidence.py:160: UserWarning: 
     The palette list has fewer values (2) than needed (3) and will cycle, which may produce an uninterpretable plot.
       sns.pointplot(
-    /home/circleci/project/examples/plot_dl_diabetes_confidence.py:204: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+    /Users/mhulcell/GIT/hidimstat/examples/plot_dl_diabetes_confidence.py:204: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
       ax.set_xticklabels(df_plot["feature"], rotation=45, ha="right")
 
 
@@ -440,9 +448,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.810 seconds)
+   **Total running time of the script:** (0 minutes 7.564 seconds)
 
-**Estimated memory usage:**  221 MB
+**Estimated memory usage:**  245 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_dl_diabetes_confidence.py:

@@ -52,7 +52,7 @@ fetch and preprocess Haxby dataset
 We define a function that gathers and preprocesses the Haxby dataset for a given subject.
 Only the 'face' and 'house' conditions are kept for this example.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-83
+.. GENERATED FROM PYTHON SOURCE LINES 35-84
 
 .. code-block:: Python
 
@@ -62,6 +62,7 @@ Only the 'face' and 'house' conditions are kept for this example.
     from nilearn import datasets
     from nilearn.image import mean_img
     from nilearn.maskers import NiftiMasker
+    from nilearn.masking import compute_epi_mask
     from sklearn.utils import Bunch
 
 
@@ -89,7 +90,7 @@ Only the 'face' and 'house' conditions are kept for this example.
         y = np.asarray((conditions[condition_mask] == "face") * 2 - 1)
 
         # Loading mask
-        mask_img = haxby_dataset.mask
+        mask_img = compute_epi_mask(fmri_filename)
         masker = NiftiMasker(
             mask_img=mask_img,
             standardize="zscore_sample",
@@ -111,7 +112,7 @@ Only the 'face' and 'house' conditions are kept for this example.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-91
+.. GENERATED FROM PYTHON SOURCE LINES 85-92
 
 Gathering and preprocessing Haxby dataset for a given subject
 -------------------------------------------------------------
@@ -121,7 +122,7 @@ it outputs the preprocessed activation maps for the two conditions
 the session labels (in `groups`) and the mask (in `masker`).
 You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-106
+.. GENERATED FROM PYTHON SOURCE LINES 94-107
 
 .. code-block:: Python
 
@@ -146,20 +147,20 @@ You may choose a subject in [1, 2, 3, 4, 5, 6]. By default subject=2.
 
  .. code-block:: none
 
-    [fetch_haxby] Dataset found in /home/circleci/nilearn_data/haxby2001
-    /home/circleci/project/examples/plot_fmri_data_example.py:77: UserWarning: [NiftiMasker.fit] Generation of a mask has been requested (imgs != None) while a mask was given at masker creation. Given mask will be used.
+    [fetch_haxby] Dataset found in /Users/mhulcell/nilearn_data/haxby2001
+    /Users/mhulcell/GIT/hidimstat/examples/plot_fmri_data_example.py:78: UserWarning: [NiftiMasker.fit] Generation of a mask has been requested (imgs != None) while a mask was given at masker creation. Given mask will be used.
       fmri_masked = masker.fit_transform(fmri_filename)
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-110
+.. GENERATED FROM PYTHON SOURCE LINES 108-111
 
 Initializing FeatureAgglomeration object that performs the clustering
 ---------------------------------------------------------------------
 For fMRI data taking 500 clusters is generally a good default choice.
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-124
+.. GENERATED FROM PYTHON SOURCE LINES 111-125
 
 .. code-block:: Python
 
@@ -184,12 +185,12 @@ For fMRI data taking 500 clusters is generally a good default choice.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 125-127
+.. GENERATED FROM PYTHON SOURCE LINES 126-128
 
 Making the inference with several algorithms
 --------------------------------------------
 
-.. GENERATED FROM PYTHON SOURCE LINES 127-143
+.. GENERATED FROM PYTHON SOURCE LINES 128-144
 
 .. code-block:: Python
 
@@ -216,23 +217,22 @@ Making the inference with several algorithms
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 144-147
+.. GENERATED FROM PYTHON SOURCE LINES 145-148
 
 Due to the very high dimensionality of the problem (close to 40,000 voxels) computing
 a p-value map with Desparsified Lasso would be very memory consuming and may also be
 inadequate since it does not take into account the spatial structure of the data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 150-152
+.. GENERATED FROM PYTHON SOURCE LINES 151-153
 
 Now, the clustered inference algorithm which combines parcellation
 and high-dimensional inference (c.f. References).
 
-.. GENERATED FROM PYTHON SOURCE LINES 152-175
+.. GENERATED FROM PYTHON SOURCE LINES 153-175
 
 .. code-block:: Python
 
 
-    from copy import deepcopy
 
     from sklearn.base import clone
 
@@ -262,13 +262,9 @@ and high-dimensional inference (c.f. References).
 
  .. code-block:: none
 
-    /home/circleci/project/src/hidimstat/cluster_importance.py:104: UserWarning: X won't be used.
-      self.vim_.importance(X_reduced, y)
-    /home/circleci/project/src/hidimstat/cluster_importance.py:104: UserWarning: y won't be used.
-      self.vim_.importance(X_reduced, y)
 
-    array([ 1.74719401e-05,  1.74719401e-05,  1.74719401e-05, ...,
-           -7.60140480e-04, -7.60140480e-04, -7.60140480e-04], shape=(39912,))
+    array([-2.49232479e-04,  3.16260039e-05,  3.16260039e-05, ...,
+            1.95297195e-05,  5.05996510e-05,  5.05996510e-05], shape=(24083,))
 
 
 
@@ -307,11 +303,13 @@ However you might benefit from clustering randomization taking
 
  .. code-block:: none
 
-    Fitting ensemble inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting ensemble inferences:  10%|█         | 1/10 [00:00<00:02,  3.20it/s]    Fitting ensemble inferences:  60%|██████    | 6/10 [00:10<00:06,  1.74s/it]    Fitting ensemble inferences:  90%|█████████ | 9/10 [00:19<00:02,  2.32s/it]    Fitting ensemble inferences: 100%|██████████| 10/10 [00:19<00:00,  1.93s/it]
-    Fitting clustered inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting clustered inferences:  60%|██████    | 6/10 [00:00<00:00, 44.25it/s]    Fitting clustered inferences: 100%|██████████| 10/10 [00:00<00:00, 73.51it/s]
+    Fitting ensemble inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting ensemble inferences:  60%|██████    | 6/10 [00:02<00:01,  2.38it/s]    Fitting ensemble inferences:  90%|█████████ | 9/10 [00:03<00:00,  2.37it/s]    Fitting ensemble inferences: 100%|██████████| 10/10 [00:03<00:00,  2.64it/s]
+    /opt/anaconda3/envs/hidimdev/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+      warnings.warn(
+    Fitting clustered inferences:   0%|          | 0/10 [00:00<?, ?it/s]    Fitting clustered inferences: 100%|██████████| 10/10 [00:00<00:00, 214.92it/s]
 
-    array([ 4.02271197e-05,  4.02271197e-05,  4.02271197e-05, ...,
-           -4.34262336e-04, -4.34262336e-04, -4.34262336e-04], shape=(39912,))
+    array([-5.00081965e-04,  6.63388181e-06,  6.63388181e-06, ...,
+            2.97110291e-05,  8.60081985e-06,  8.60081985e-06], shape=(24083,))
 
 
 
@@ -435,7 +433,7 @@ called `plot_map` that wraps all these steps.
 
     Using number of clusters for multiple testing correction.
     Using number of features for multiple testing correction.
-    /home/circleci/project/examples/plot_fmri_data_example.py:267: UserWarning: You are using the 'agg' matplotlib backend that is non-interactive.
+    /Users/mhulcell/GIT/hidimstat/examples/plot_fmri_data_example.py:267: UserWarning: You are using the 'agg' matplotlib backend that is non-interactive.
     No figure will be plotted when calling matplotlib.pyplot.show() or nilearn.plotting.show().
     You can fix this by installing a different backend: for example via
             pip install PyQt6
@@ -470,9 +468,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 3.885 seconds)
+   **Total running time of the script:** (0 minutes 21.685 seconds)
 
-**Estimated memory usage:**  1851 MB
+**Estimated memory usage:**  3199 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_fmri_data_example.py:

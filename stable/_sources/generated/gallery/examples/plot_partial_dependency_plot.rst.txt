@@ -24,7 +24,7 @@ Visualization with Partial Dependency Plots
 This example demonstrates how to create Partial Dependency Plots (PDPs). This
 visualization method allows you to examine a model's dependence on a single feature or
 a pair of features. The underlying implementation is built upon
-sklearn.inspection.partial_dependence, which calculates the dependence by taking the
+:func:`sklearn.inspection.partial_dependence`, which calculates the dependence by taking the
 average response of an estimator across all possible values of the target feature(s).
 We'll use the circles dataset to illustrate the basic usage.
 
@@ -32,8 +32,8 @@ We'll use the circles dataset to illustrate the basic usage.
 
 Loading the circles dataset
 ----------------------------
-We start by sampling a synthetic dataset using the `make_circles` function from
-`sklearn.datasets`.
+We start by sampling a synthetic dataset using the :func:`~sklearn.datasets.make_circles` function from
+:mod:`sklearn.datasets`.
 
 .. GENERATED FROM PYTHON SOURCE LINES 18-38
 
@@ -77,8 +77,8 @@ Training a classifier
 ---------------------
 Next, we train a model to solve the binary classification task presented by the
 non-linearly separable circles dataset. For this example, we'll use a gradient
-boosted tree ensemble, specifically the HistGradientBoostingClassifier from
-scikit-learn.
+boosted tree ensemble, specifically the
+:class:`~sklearn.ensemble.HistGradientBoostingClassifier` from scikit-learn.
 
 .. GENERATED FROM PYTHON SOURCE LINES 45-62
 
@@ -109,7 +109,7 @@ scikit-learn.
 
  .. code-block:: none
 
-    ROC AUC on the test set: 0.96
+    ROC AUC on the test set: 0.97
 
 
 
@@ -119,8 +119,8 @@ scikit-learn.
 Partial Dependence for an Individual Feature
 --------------------------------------------
 Once the model is fitted, we use the Partial Dependency Plot (PDP) to visualize its
-dependence on a single input feature (e.g., the first feature, :math:`X_0`).The
-resulting plot shows the average response of the model (on the :math`y`-axis)
+dependence on a single input feature (e.g., the first feature, :math:`X_0`). The
+resulting plot shows the average response of the model (on the :math:`y`-axis)
 for each possible value of the selected feature (on the :math:`x`-axis), with the averaging
 performed over all other features in the dataset.
 
@@ -129,7 +129,7 @@ the :math:`x`-axis. This feature distribution is essential for identifying
 low-density regions in the data. Model predictions and the estimated partial
 dependence can be less reliable or extrapolated in these regions.
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-84
+.. GENERATED FROM PYTHON SOURCE LINES 75-83
 
 .. code-block:: Python
 
@@ -137,7 +137,6 @@ dependence can be less reliable or extrapolated in these regions.
 
     from hidimstat.visualization import PDP
 
-    # sphinx_gallery_thumbnail_number = 2
     pdp = PDP(model)
     _ = pdp.plot(X_test, features=0)
 
@@ -154,7 +153,7 @@ dependence can be less reliable or extrapolated in these regions.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-92
+.. GENERATED FROM PYTHON SOURCE LINES 86-93
 
 Partial Dependence on a Pair of Features
 ----------------------------------------
@@ -164,7 +163,7 @@ contour lines (level lines) across the 2D plot. The marginal distribution for ea
 feature is also represented along the axes to help identify regions where the
 estimated dependence might be unreliable due to a low density of training data.
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-96
+.. GENERATED FROM PYTHON SOURCE LINES 93-98
 
 .. code-block:: Python
 
@@ -172,6 +171,7 @@ estimated dependence might be unreliable due to a low density of training data.
     axes = pdp.plot(X_test, features=[0, 1], cmap="RdBu_r")
     c1 = plt.Circle((0, 0), 0.85, color="k", ls="--", fill=False, zorder=10)
     _ = axes[1, 0].add_patch(c1)
+    plt.show()
 
 
 
@@ -187,9 +187,9 @@ estimated dependence might be unreliable due to a low density of training data.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.569 seconds)
+   **Total running time of the script:** (0 minutes 6.061 seconds)
 
-**Estimated memory usage:**  234 MB
+**Estimated memory usage:**  259 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_partial_dependency_plot.py:
