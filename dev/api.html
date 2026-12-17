@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="_static/documentation_options.js?v=71783457"></script>
+    <script src="_static/documentation_options.js?v=507eb583"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -583,19 +583,19 @@ document.write(`
 <span id="id1"></span><h2>Feature Importance Classes<a class="headerlink" href="#feature-importance-classes" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI" title="hidimstat.LOCI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCI</span></code></a>(estimator[, scoring, method, loss, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCI.html#hidimstat.LOCI" title="hidimstat.LOCI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCI</span></code></a>(estimator[, scoring, statistical_test, ...])</p></td>
 <td><p>Leave-One-Covariate-In (LOCI) algorithm</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCICV.html#hidimstat.LOCICV" title="hidimstat.LOCICV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCICV</span></code></a>(estimators, cv[, scoring, method, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCICV.html#hidimstat.LOCICV" title="hidimstat.LOCICV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCICV</span></code></a>(estimators, cv[, scoring, ...])</p></td>
 <td><p>Leave-One-Covariate-IN (LOCI) algorithm with Cross-Validation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCO.html#hidimstat.LOCO" title="hidimstat.LOCO"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCO</span></code></a>(estimator[, scoring, method, loss, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCO.html#hidimstat.LOCO" title="hidimstat.LOCO"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCO</span></code></a>(estimator[, scoring, statistical_test, ...])</p></td>
 <td><p>Leave-One-Covariate-Out (LOCO) algorithm</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCOCV.html#hidimstat.LOCOCV" title="hidimstat.LOCOCV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCOCV</span></code></a>(estimators, cv[, scoring, method, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.LOCOCV.html#hidimstat.LOCOCV" title="hidimstat.LOCOCV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LOCOCV</span></code></a>(estimators, cv[, scoring, ...])</p></td>
 <td><p>Leave-One-Covariate-Out (LOCO) algorithm with Cross-Validation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.CFI.html#hidimstat.CFI" title="hidimstat.CFI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CFI</span></code></a>(estimator[, scoring, method, loss, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.CFI.html#hidimstat.CFI" title="hidimstat.CFI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CFI</span></code></a>(estimator[, scoring, n_permutations, ...])</p></td>
 <td><p>Conditional Feature Importance (CFI) algorithm.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.CFICV.html#hidimstat.CFICV" title="hidimstat.CFICV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CFICV</span></code></a>(estimators, cv[, statistical_test, ...])</p></td>
@@ -607,13 +607,13 @@ document.write(`
 <tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.EnsembleImportance.html#hidimstat.EnsembleImportance" title="hidimstat.EnsembleImportance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EnsembleImportance</span></code></a>(vim[, n_repeats, ...])</p></td>
 <td><p>Ensemble inference with arbitrary variable importance measure.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.PFI.html#hidimstat.PFI" title="hidimstat.PFI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PFI</span></code></a>([estimator, scoring, method, loss, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.PFI.html#hidimstat.PFI" title="hidimstat.PFI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PFI</span></code></a>([estimator, scoring, n_permutations, ...])</p></td>
 <td><p>Permutation Feature Importance algorithm.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.PFICV.html#hidimstat.PFICV" title="hidimstat.PFICV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PFICV</span></code></a>([estimators, cv, statistical_test, ...])</p></td>
 <td><p>Permutation Feature Importance (PFI) algorithm with Cross-Validation.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE" title="hidimstat.SAGE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SAGE</span></code></a>(estimator[, scoring, method, loss, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/api/class/hidimstat.SAGE.html#hidimstat.SAGE" title="hidimstat.SAGE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SAGE</span></code></a>(estimator[, scoring, imputation, ...])</p></td>
 <td><p>Shapley Additive Global Importance (SAGE) values for feature importance.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/api/class/hidimstat.D0CRT.html#hidimstat.D0CRT" title="hidimstat.D0CRT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">D0CRT</span></code></a>(estimator[, method, estimated_coef, ...])</p></td>
