@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=fd13e938"></script>
+    <script src="../../../_static/documentation_options.js?v=71783457"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -614,21 +614,24 @@ threshold of <span class="math notranslate nohighlight">\(p&lt;0.05\)</span>.</p
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 14.66it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 13.63it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 13.80it/s]
+Fitting estimators for each fold:  20%|██        | 1/5 [00:00&lt;00:00,  8.93it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00,  9.07it/s]
+Fitting estimators for each fold:  60%|██████    | 3/5 [00:00&lt;00:00,  8.76it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00,  8.58it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  8.42it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  8.57it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 47.13it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 46.96it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 31.99it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 32.12it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:03,  1.08it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:02,  1.09it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:02&lt;00:01,  1.09it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:03&lt;00:00,  1.09it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:04&lt;00:00,  1.10it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:04&lt;00:00,  1.09it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:05,  1.43s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:04,  1.42s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:04&lt;00:02,  1.42s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:05&lt;00:01,  1.41s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:07&lt;00:00,  1.41s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:07&lt;00:00,  1.41s/it]
 </pre></div>
 </div>
 <p>We can now inspect how many features were selected, and which ones:</p>
@@ -695,93 +698,96 @@ The pipeline is therefore constructed as follows:</p>
 </pre></div>
 </div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 17.47it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 17.37it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 17.29it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 10.68it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 10.56it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 10.46it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 46.33it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 46.17it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 31.95it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 32.00it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:02,  1.47it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:02,  1.48it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:02&lt;00:01,  1.49it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:02&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:04,  1.08s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:03,  1.07s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:03&lt;00:02,  1.07s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:04&lt;00:01,  1.07s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
 
 Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 17.49it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 17.26it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 17.17it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 10.45it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 10.46it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 10.38it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 49.23it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 49.07it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 33.56it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 33.52it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:02,  1.50it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:01,  1.50it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:02&lt;00:01,  1.48it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:02&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:04,  1.08s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:03,  1.08s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:03&lt;00:02,  1.08s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:04&lt;00:01,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.07s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
 
 Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 16.67it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 16.26it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 16.06it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 10.04it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00,  9.74it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.55it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.63it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.38it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.21it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 33.49it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 33.44it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:02,  1.51it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:01,  1.51it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:01&lt;00:01,  1.50it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:02&lt;00:00,  1.50it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.50it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.50it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:04,  1.07s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:03,  1.07s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:03&lt;00:02,  1.08s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:04&lt;00:01,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.09s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
 /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
   warnings.warn(
 
 Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 16.54it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 16.27it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 16.08it/s]
+Fitting estimators for each fold:  20%|██        | 1/5 [00:00&lt;00:00,  9.88it/s]
+Fitting estimators for each fold:  60%|██████    | 3/5 [00:00&lt;00:00, 10.09it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.64it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.72it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.92it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.75it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 32.91it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 32.89it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:02,  1.48it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:02,  1.48it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:02&lt;00:01,  1.48it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:02&lt;00:00,  1.48it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.48it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.48it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:04,  1.08s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:03,  1.08s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:03&lt;00:02,  1.08s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:04&lt;00:01,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.08s/it]
 /home/runner/work/hidimstat/hidimstat/.tox/doc/lib/python3.10/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet.
   warnings.warn(
 
 Fitting estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00, 16.47it/s]
-Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 16.28it/s]
-Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 16.01it/s]
+Fitting estimators for each fold:  40%|████      | 2/5 [00:00&lt;00:00,  9.93it/s]
+Fitting estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00,  9.91it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.62it/s]
+Fitting estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00,  9.70it/s]
 
 Fitting importance estimators for each fold:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.92it/s]
-Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 48.76it/s]
+Fitting importance estimators for each fold:  80%|████████  | 4/5 [00:00&lt;00:00, 33.21it/s]
+Fitting importance estimators for each fold: 100%|██████████| 5/5 [00:00&lt;00:00, 33.22it/s]
 
 Computing importance scores over folds:   0%|          | 0/5 [00:00&lt;?, ?it/s]
-Computing importance scores over folds:  20%|██        | 1/5 [00:00&lt;00:02,  1.49it/s]
-Computing importance scores over folds:  40%|████      | 2/5 [00:01&lt;00:02,  1.50it/s]
-Computing importance scores over folds:  60%|██████    | 3/5 [00:02&lt;00:01,  1.50it/s]
-Computing importance scores over folds:  80%|████████  | 4/5 [00:02&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
-Computing importance scores over folds: 100%|██████████| 5/5 [00:03&lt;00:00,  1.49it/s]
+Computing importance scores over folds:  20%|██        | 1/5 [00:01&lt;00:04,  1.08s/it]
+Computing importance scores over folds:  40%|████      | 2/5 [00:02&lt;00:03,  1.07s/it]
+Computing importance scores over folds:  60%|██████    | 3/5 [00:03&lt;00:02,  1.08s/it]
+Computing importance scores over folds:  80%|████████  | 4/5 [00:04&lt;00:01,  1.08s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.07s/it]
+Computing importance scores over folds: 100%|██████████| 5/5 [00:05&lt;00:00,  1.07s/it]
 </pre></div>
 </div>
 <p>Now that we have computed scores from the initial pipeline without feature selection,
@@ -796,8 +802,8 @@ their distributions.</p>
 <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show" class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">()</span>
 </pre></div>
 </div>
-<img src="../../../_images/sphx_glr_plot_selector_001.png" srcset="../../../_images/sphx_glr_plot_selector_001.png" alt="plot selector" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 26.830 seconds)</p>
-<p><strong>Estimated memory usage:</strong>  216 MB</p>
+<img src="../../../_images/sphx_glr_plot_selector_001.png" srcset="../../../_images/sphx_glr_plot_selector_001.png" alt="plot selector" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 41.913 seconds)</p>
+<p><strong>Estimated memory usage:</strong>  217 MB</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-generated-gallery-examples-plot-selector-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/66e2fa4f78e0b4068c6a09c62eea90f4/plot_selector.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_selector.ipynb</span></code></a></p>

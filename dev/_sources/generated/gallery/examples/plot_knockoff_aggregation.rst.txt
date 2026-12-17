@@ -114,8 +114,8 @@ the inference.
     fdp_individual = []
     power_individual = []
 
-    for i in range(model_x_knockoff.importances_.shape[0]):
-        ko_statistics = model_x_knockoff.importances_[i]
+    for i in range(model_x_knockoff.importances_.shape[1]):
+        ko_statistics = model_x_knockoff.importances_[:, i]
         threshold = model_x_knockoff.knockoff_threshold(ko_statistics, fdr=fdr)
         ko_selection = ko_statistics > threshold
 
@@ -323,9 +323,9 @@ References
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (2 minutes 43.150 seconds)
+   **Total running time of the script:** (3 minutes 14.514 seconds)
 
-**Estimated memory usage:**  217 MB
+**Estimated memory usage:**  218 MB
 
 
 .. _sphx_glr_download_generated_gallery_examples_plot_knockoff_aggregation.py:
