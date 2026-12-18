@@ -42,7 +42,7 @@
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=3ee479438cf8b5e0d341" />
   <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=3ee479438cf8b5e0d341"></script>
 
-    <script src="../../../_static/documentation_options.js?v=282169ce"></script>
+    <script src="../../../_static/documentation_options.js?v=e3c1b12c"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -551,7 +551,7 @@ document.write(`
 <h1>quantile_aggregation<a class="headerlink" href="#quantile-aggregation" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="hidimstat.statistical_tools.quantile_aggregation">
-<span class="sig-prename descclassname"><span class="pre">hidimstat.statistical_tools.</span></span><span class="sig-name descname"><span class="pre">quantile_aggregation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pvals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/statistical_tools/aggregation.py#L4-L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.statistical_tools.quantile_aggregation" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">hidimstat.statistical_tools.</span></span><span class="sig-name descname"><span class="pre">quantile_aggregation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pvals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/mind-inria/hidimstat/blob/main/src/../../.tox/doc/lib/python3.10/site-packages/hidimstat/statistical_tools/aggregation.py#L6-L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hidimstat.statistical_tools.quantile_aggregation" title="Link to this definition">#</a></dt>
 <dd><p>Implements the quantile aggregation method for p-values.</p>
 <p>This method is based on :footcite:t:meinshausen2009pvalues.</p>
 <p>The function aggregates multiple p-values into a single p-value while controlling
@@ -559,7 +559,7 @@ the family-wise error rate. It supports both fixed and adaptive quantile aggrega
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>pvals</strong><span class="classifier">ndarray of shape (n_sampling*2, n_test)</span></dt><dd><p>Matrix of p-values to aggregate. Each row represents a sampling instance
+<dt><strong>pvals</strong><span class="classifier">ndarray of shape (n_repeats, n_pvalues)</span></dt><dd><p>Matrix of p-values to aggregate. Each row represents a sampling instance
 and each column a hypothesis test.</p>
 </dd>
 <dt><strong>gamma</strong><span class="classifier">float, default=0.5</span></dt><dd><p>Quantile level for aggregation. Must be in range (0,1].</p>
@@ -571,7 +571,7 @@ If False, uses fixed quantile aggregation with the provided gamma value.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>ndarray of shape (n_test,)</dt><dd><p>Vector of aggregated p-values, one for each hypothesis test.</p>
+<dt>ndarray of shape (n_pvalues,)</dt><dd><p>Vector of aggregated p-values, one for each hypothesis test.</p>
 </dd>
 </dl>
 </dd>
